@@ -768,7 +768,9 @@ span.item, span.item.wip { color: var(--black); }
 /* Sidebar: planned case studies */
 span.item.soon { color: var(--t-g500, #808080); }
 .soon-tag { font: 500 11px/1 "IBM Plex Mono", monospace; font-style: normal; letter-spacing: .04em; text-transform: uppercase;
-  color: var(--pink); background: #ffeaf6; border-radius: 4px; padding: 4px 6px; margin-left: 4px; }
+  color: var(--grey); background: #f0f0f0; border-radius: 4px; padding: 4px 6px; margin-left: 4px; white-space: nowrap; }
+/* Sidebar: year after the title */
+.year-tag { font-size: 14px; font-style: normal; color: var(--grey); white-space: nowrap; }
 
 /* Home: featured case studies (same card style as "Related case studies") */
 .featured { position: absolute; top: 96px; left: 0; right: 0; z-index: 1;
@@ -802,6 +804,12 @@ body.reading .featured { opacity: 0; visibility: hidden; }
 .side-inner { padding-top: 32px; }
 @media (max-width: 900px) {
   .featured .home-intro .lead-p { font-size: 24px; line-height: 34px; }
+}
+/* Home content centred vertically in the main column; scrolls if taller than the window */
+@media (min-width: 901px) {
+  .featured { top: 0; bottom: 0; display: flex; flex-direction: column; padding: 96px 0; overflow-y: auto; }
+  .featured .home-intro { margin-top: auto; }
+  .featured .f-grid { margin-bottom: auto; }
 }
 /* Cards let the background art show through */
 .featured .rel { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -1653,3 +1661,11 @@ body.reading .featured { transform: translateY(8px); }
 @media (max-width: 720px) { #design-team .vrow { grid-template-columns: 1fr; gap: 12px; } }
 #design-team .vtxt .vnum { color: var(--pink); font-weight: 300; margin-right: 10px; }
 @media (min-width: 901px) { #design-team.article .stats { grid-template-columns: 1.4fr repeat(2, 1fr); } }
+/* Home headline uses the case-study title style */
+.featured .home-intro .lead-p { margin-bottom: 32px; font: 700 84px/1 "Big Shoulders Display", "IBM Plex Sans", sans-serif; letter-spacing: .005em; color: #5A5D62; text-wrap: balance; }
+.featured .home-intro .lead-p strong { font-weight: inherit; color: inherit; }
+@media (max-width: 900px) { .featured .home-intro .lead-p { font-size: 52px; line-height: 1; } }
+.featured .home-intro .lead-p em { font-style: normal; color: var(--pink); }
+/* Related case studies: available ones read as clickable */
+:is(#spark-ui, .article.cs) .rel[href] { transition: border-color .15s, box-shadow .15s; }
+:is(#spark-ui, .article.cs) .rel[href]:hover { border-color: var(--pink); box-shadow: 0 6px 20px rgba(255,41,169,.10); }
