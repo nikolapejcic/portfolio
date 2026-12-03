@@ -138,12 +138,17 @@
   });
 
   // Reading focus: while a case study is open, only it and its sections show in the sidebar.
-  // "Other work" expands the full menu in place. Folded entries are made inert so the keyboard skips them.
+  // "All work" expands the full menu in place. Folded entries are made inert so the keyboard skips them.
   var allWork = document.querySelector('.all-work');
+  var allWorkHome = { parent: allWork.parentNode, next: allWork.nextSibling };
   function applyFocus() {
     var folded = body.classList.contains('reading') && !body.classList.contains('menu-open') &&
       window.matchMedia('(min-width: 901px)').matches;
     allWork.setAttribute('aria-expanded', String(body.classList.contains('menu-open')));
+    // The button sits on the open case study's title row, to the right of the title.
+    var current = document.querySelector('.sections a.item[aria-current="page"]');
+    if (current) current.parentNode.insertBefore(allWork, current.nextSibling);
+    else allWorkHome.parent.insertBefore(allWork, allWorkHome.next);
     document.querySelectorAll('.sections .section').forEach(function (sec) {
       var hasCurrent = !!sec.querySelector('a.item[aria-current]');
       sec.inert = folded && !hasCurrent;

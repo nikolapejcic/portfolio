@@ -96,9 +96,12 @@ a.item:hover span { text-decoration: underline; }
 
 /* While reading a case study, dim the other entries in the sidebar; hover brings one back. */
 .sections .item, .section h2 { transition: opacity var(--open) var(--ease), filter var(--open) var(--ease); }
-body.reading .sections .item:not([aria-current]),
-body.reading .section h2 { opacity: .35; filter: grayscale(1); }   /* pink links and bullets turn grey */
-body.reading .sections a.item:not([aria-current]):hover { opacity: 1; filter: none; transition-duration: .15s; }
+body.reading:not(.menu-open) .sections .item:not([aria-current]),
+body.reading:not(.menu-open) .section h2 { opacity: .35; filter: grayscale(1); }   /* pink links and bullets turn grey */
+body.reading:not(.menu-open) .sections a.item:not([aria-current]):hover { opacity: 1; filter: none; transition-duration: .15s; }
+/* With "All work" open, the list reads normally; only the other case studies' bullets are dimmed */
+.sections .item::before { transition: opacity var(--open) var(--ease); }
+body.reading.menu-open .sections .item:not([aria-current])::before { opacity: .3; }
 .toc-sub .n, .toc-sub .dot { font: 500 12px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em; }
 .toc-sub .dot { color: #c4c4c4; }
 .toc-sub a:hover .t { color: #111; text-decoration: underline; }
@@ -1778,17 +1781,24 @@ body.reading .featured { transform: translateY(8px); }
 .all-work { display: none; }
 @media (min-width: 901px) {
   .all-work {
-    display: flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 4px 0; border: 0; background: none; cursor: pointer;
-    font: 500 12px/16px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #808080;
+    display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin: 0; padding: 0 10px; cursor: pointer;
+    border: 0 solid #e6e6e6; border-radius: 999px; background: #fff;
+    font: 500 11px/16px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #8c8c8c;   /* a quiet pill: a way out, not a destination */
     max-height: 0; opacity: 0; overflow: hidden; pointer-events: none;
-    transition: max-height var(--open) var(--ease), opacity var(--open) var(--ease), margin var(--open) var(--ease), color .15s var(--ease);
+    transition: max-height var(--open) var(--ease), opacity var(--open) var(--ease), margin var(--open) var(--ease), padding var(--open) var(--ease),
+      color .15s var(--ease), border-color .15s var(--ease), background-color .15s var(--ease);
   }
-  .all-work:hover { color: #111; }
+  .all-work:hover { color: #333; border-color: #d6d6d6; background: #fafafa; }
+  .all-work:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
   /* Closed eye while other work is hidden, open eye once it is shown */
-  .all-work svg { width: 14px; height: 14px; flex: none; }
+  .all-work svg { width: 13px; height: 13px; flex: none; margin-top: -1px; }
   .all-work .eye-on, .all-work[aria-expanded="true"] .eye-off { display: none; }
   .all-work[aria-expanded="true"] .eye-on { display: block; }
-  body.reading .all-work { max-height: 32px; opacity: 1; pointer-events: auto; }
+  body.reading .all-work { max-height: 32px; opacity: 1; pointer-events: auto; padding: 4px 10px 4px 8px; border-width: 1px; }   /* no space taken when hidden */
+  /* On the open case study's title row, pinned to the right of the title */
+  .sections li:has(> .all-work) { position: relative; }
+  .sections li > .all-work { position: absolute; top: 4px; right: 0; }
+  .sections li:has(> .all-work) > a.item { padding-right: 108px; }
 
   /* Everything that can fold away animates its height, fade and spacing */
   .sections { transition: gap var(--open) var(--ease); }
