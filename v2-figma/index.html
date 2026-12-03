@@ -28,8 +28,8 @@
   </div>
   <div class="side-scroll scroll">
     <div class="side-inner">
-      
-      <nav class="sections" aria-label="Work">
+      <button class="all-work" type="button" aria-expanded="false" aria-controls="work-nav"><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A9.9 9.9 0 0 1 12 5c5 0 8.6 4.1 9.7 6.4a1.5 1.5 0 0 1 0 1.2 13 13 0 0 1-2.4 3.3"/><path d="M6.6 6.6C4.4 8 3 10.1 2.3 11.4a1.5 1.5 0 0 0 0 1.2C3.4 14.9 7 19 12 19c1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m3 3 18 18"/></svg><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.3 12.6a1.5 1.5 0 0 1 0-1.2C3.4 9.1 7 5 12 5s8.6 4.1 9.7 6.4a1.5 1.5 0 0 1 0 1.2C20.6 14.9 17 19 12 19S3.4 14.9 2.3 12.6Z"/><circle cx="12" cy="12" r="3"/></svg><span>Other work</span></button>
+      <nav class="sections" id="work-nav" aria-label="Work">
         <section class="section case-studies"><h2>Design systems and AI</h2><ul>
           <li><a class="item" href="#spark-ui"><span>Spark UI design system</span> <em class="year-tag">2026</em></a></li>
           <li><a class="item" href="#design-sandbox"><span>Design Sandbox: prompt to prototype</span> <em class="year-tag">2026</em></a></li>
@@ -452,7 +452,7 @@
   <!-- Spark UI case study (draft 2) -->
   <article class="article scroll" id="spark-ui">
     <div class="article-inner">
-      <h1>Spark UI — A design system built for <em>people and AI</em></h1>
+      <h1>Spark UI — a design system built for <em>people and AI</em></h1>
       <p><strong>I wanted to build more than a design system. I wanted to create a foundation for a different way of building software, where people and AI could work from the same design knowledge.</strong></p>
       <p>I led product design for Nulogy's new unified platform and designed and built Spark UI, its code-first design system. I defined its architecture and led its hands-on implementation, creating a flexible foundation that brings design decisions, components and patterns together. Built for both people and AI, Spark UI was a key part of my broader vision for AI-driven product development, spanning discovery, solutioning, design and implementation.</p>
       <figure class="cs-hero" aria-hidden="true">
@@ -472,26 +472,28 @@
       </figure>
       <dl class="facts">
         <div class="span2"><dt>Outcome</dt><dd>One of the platform’s three products fully migrated to Spark UI within 3&nbsp;months</dd></div>
-        <div><dt>Role</dt><dd>Design system lead. I led Spark UI from strategy and architecture through design decisions and implementation. I worked hands-on with Claude Code and managed priorities, requirements and feedback to guide its development.</dd></div>
-        <div><dt>Team</dt><dd>Me + <svg class="team-logo" role="img" aria-label="Claude Code" viewBox="0 0 24 24"><path fill="#D97757" d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg>, working with one developer who joined a few weeks into the project. The chief architect reviewed and signed off on the architecture.</dd></div>
+        <div><dt>Role</dt><dd>I led Spark UI from strategy and architecture through design decisions and hands-on implementation. I owned the system’s direction, component requirements and backlog, and used Claude Code to work directly on its implementation.</dd></div>
+        <div><dt>Team</dt><dd>I worked with one developer, who joined a few weeks into the project, and the chief architect, who acted as a technical consultant and architectural decision approver. During the early stages, the architect also reviewed pull requests and approved ADRs, providing technical oversight while the architecture, conventions and quality standards were being established.</dd></div>
         <div><dt>Timeline</dt><dd>March–November 2026</dd></div>
         <div><dt>Built with</dt><dd>Claude Code, React, TypeScript, Kendo UI, Tailwind CSS, Style Dictionary, Storybook</dd></div>
         <div class="span2 sb-link"><dt>Links</dt><dd><a href="docs/spark-ui-storybook.html">Storybook <span aria-hidden="true">↗</span></a> · <a href="#" role="button" data-panel="ex-ad">Architectural decisions</a></dd></div>
       </dl>
 
-      <h2>The challenge</h2>
-      <p>Two acquisitions left Nulogy with five products, each with its own design and behaviour patterns. In 2026, the company set out to merge three of them into one unified platform (of the other two, one stayed separate and one is being retired). The new platform needed its own design system: one that made the three products feel like one, without inheriting the old products' constraints.</p>
+      <h2 data-label="Challenge">A new foundation for a unified platform</h2>
+      <p>Following two acquisitions, Nulogy had a portfolio of products with different visual languages, technologies and interaction patterns. The company set out to bring three of these products together into a unified platform. Rather than having one product absorb the others, the goal was to draw on the strengths of each, keeping the best patterns from all three while leaving their constraints behind.</p>
+      <p>This called for a new design system. Nulogy's existing design system had received inconsistent maintenance over time, affecting its overall health and making it difficult to evolve. Bringing it up to the standard required by the new platform would have meant more work than starting fresh. I saw an opportunity to establish a new foundation, designed for the platform's needs and flexible enough to evolve and potentially support other Nulogy products over time.</p>
 
-      <h2>The approach</h2>
+      <h2 data-label="Approach">The principles behind Spark UI</h2>
       <div class="p">
-        <p>I'd built a design system before. In 2018, I co-built the Nulogy Design System (NDS) with a team of four. Over the years, investment in it was inconsistent, and the cracks began to show. So rather than patch it, we started from scratch and carried three lessons forward:</p>
-        <ul>
-          <li><strong>One source of truth.</strong> Code only, with no separate Figma library to keep in sync. Designers had already moved to code-first prototyping.</li>
-          <li><strong>Lean on purpose.</strong> Build only what a small team can keep healthy, even when investment dips.</li>
-          <li><strong>Built for the platform.</strong> Serve every product equally, not just the loudest one.</li>
-        </ul>
+        <p>Three principles guided how I approached Spark UI. I wanted to eliminate unnecessary friction between design and development, build a system that could remain healthy with limited resources and establish consistent patterns across existing products and the future unified platform. These principles shaped the system's architecture, implementation and evolution.</p>
+        <ol class="steps flat">
+          <li><strong>Code as the single source of truth</strong> Figma had become a bottleneck in our workflow. Maintaining a separate design library alongside the code added overhead and created another source of truth to keep in sync. Our early Design Sandbox was already enabling designers to work directly with the existing design system in code, bypassing Figma. Spark UI extended that approach, making the codebase the single source of truth for both design and implementation.</li>
+          <li><strong>Designed to stay maintainable</strong> Resources for design system work had been inconsistent at Nulogy. That had contributed to the deterioration of the previous system, so I wanted to avoid repeating the same pattern. Spark UI was deliberately scoped around what a small team could realistically build, maintain and evolve, even when dedicated resources were limited.</li>
+          <li><strong>Consistency across products and the platform</strong> The transition to a unified platform was planned in phases. Initially, the existing products would remain separate while adopting a shared design system and a more consistent experience. Over time, their functionality would move into the new platform, with the original products retired one by one.<p>Spark UI needed to support both stages. I evaluated existing patterns across products, standardized the strongest approaches, improved those that fell short and introduced new patterns where needed. The goal was to establish a consistent design language that could evolve with the platform.</p></li>
+        </ol>
       </div>
-      <h2>Phases</h2>
+
+      <h3 class="sub">Project phases</h3>
       <ol class="phases">
         <li><span class="when">1 month</span><b>Decide</b><span>Evaluated design foundations, frameworks and technologies through research and technical spikes. Established the architecture and key design decisions.</span></li>
         <li><span class="when">1.5 months</span><b>Build</b><span>Built the foundations, components, templates, rules and recipes needed to support the first product.</span></li>
@@ -499,13 +501,15 @@
         <li><span class="when">Ongoing</span><b>Scale</b><span>Extending the system across the platform, bringing the remaining products onto a shared foundation.</span></li>
       </ol>
 
-      <h2>Architecture</h2>
-      <p>Spark UI separates four concerns: design foundations, styling, behaviour and design context. Each layer has a distinct responsibility, with the aim of keeping changes contained: themes can change without rewriting components, and technology can be replaced layer by layer.</p>
+      <h3 class="sub">An architecture designed to evolve</h3>
+      <p>I wanted to avoid a monolithic structure that would become difficult to maintain or adapt as the platform evolved. Instead, I designed Spark UI as a modular system, separating design foundations, styling, behaviour and design context into distinct layers, each with a clear responsibility.</p>
+      <p>This separation keeps dependencies contained and allows each layer to evolve independently. Visual themes can change without rewriting component behaviour, and underlying technologies can be replaced without rebuilding the entire system. It also makes the architecture more resilient to future changes in tools and technologies.</p>
+      <p>The architecture makes design knowledge explicit, too. Through rules, recipes and templates, Spark UI captures decisions that code alone cannot express, making the system's design intent accessible to both people and AI.</p>
       <figure class="diagram-fig">
         <div class="concerns" role="img" aria-label="Four layers from top to bottom: context (rules, templates, recipes), behaviour (components, utilities), styling (themes, Tailwind CSS), foundations (tokens, Style Dictionary). Each layer only builds on the one below.">
           <div class="concern"><span class="tag">Context</span>
             <dl class="parts">
-              <dt>Rules</dt><dd>Written rules for interaction, layout and content. They apply across the layers and cover decisions that code alone can't enforce.</dd><dd class="tech">Markdown</dd>
+              <dt>Rules</dt><dd>Written guidance for interaction, layout and content. Rules apply across all layers, capturing design decisions that code alone can't enforce and giving designers, developers and AI a shared reference for applying the system consistently.</dd><dd class="tech">Markdown</dd>
               <dt>Templates</dt><dd>Whole-page structures for index, details and configuration views.</dd><dd class="tech">React</dd>
               <dt>Recipes</dt><dd>Repeatable design patterns that combine components, like the filter bar used across list pages.</dd><dd class="tech">React</dd>
             </dl>
@@ -530,51 +534,53 @@
         <figcaption class="caption"><span>Each layer builds on the one below it. Rules apply across all layers.</span></figcaption>
       </figure>
 
-      <h2>An architectural trade-off</h2>
-      <p>The behaviour layer was designed around headless components: behaviour and accessibility without styling, leaving the visual layer to control appearance.</p>
-      <p>I recommended shadcn/ui, which combines Radix's headless primitives with Tailwind — the same technology we planned to use for styling. The team chose Kendo UI for its data visualization capabilities and familiarity with the library.</p>
+      <h3 class="sub">An architectural trade-off</h3>
+      <p>I wanted the behaviour layer to be independent of styling, so components could provide behaviour and accessibility while the visual layer controlled their appearance.</p>
+      <p>I recommended <strong>shadcn/ui</strong>, built on Radix primitives, because it provides a clear separation between behaviour and styling. Radix handles interaction and accessibility without prescribing visual appearance, while Tailwind controls how components look.</p>
+      <p>However, the team was already deeply invested in <strong>Kendo UI</strong>. It was familiar, embedded in the existing technology stack and provided data visualization capabilities we needed. Replacing it would have meant a significant migration effort, and the team wasn't prepared to take that on as part of the platform initiative.</p>
       <div class="compare">
         <div><span class="tag">I recommended</span><b>shadcn/ui</b><p>Radix headless primitives + Tailwind. Behaviour and styling fully separate.</p></div>
         <div class="chosen"><span class="tag">The team chose</span><b>Kendo UI</b><p>Data visualization and familiarity. Unstyled mode for only some components.</p></div>
       </div>
-      <p>There was a trade-off. Kendo's unstyled mode only covers some components, so behaviour and styling couldn't be fully separated. We designed around that limitation, building custom components where Kendo fell short.</p>
+      <p>This introduced a trade-off. Kendo's unstyled mode only covers some components, so we couldn't fully separate behaviour from styling across the entire library. I designed the integration to contain that dependency, using custom components where Kendo fell short. This allowed us to move forward with the existing technology while keeping the architecture modular enough to replace Kendo later without rebuilding the entire system.</p>
 
-      <h2>Inside the system</h2>
+      <h3 class="sub">Inside the system</h3>
+      <p>Spark UI brings together reusable foundations, interface elements and design patterns, supported by written guidance and documented architectural decisions. Each serves a different purpose, but together they give product teams a consistent foundation to build on.</p>
       <div class="examples">
         <div class="ex layer-foundations" role="button" tabindex="0" aria-expanded="false" aria-controls="ex-sig" data-panel="ex-sig">
           <div class="ex-thumb sw"><i style="background:#2f8fd6"></i><i style="background:#46b9d7"></i><i style="background:#4faa5f"></i><i style="background:#e08a1e"></i><i style="background:#e44d3c"></i></div>
           <span class="tag">Foundations</span><b>Colours</b>
-          <p>Colours are organized by purpose into layout, contextual and categorical palettes. Products use them through semantic roles like ink, surface and fill.</p>
+          <p>Colour is organized by purpose into layout, contextual and categorical palettes. Semantic roles like ink, surface and fill let products use colour by meaning rather than raw values.</p>
           <span class="more">Open documentation <i>↗</i></span>
         </div>
         <div class="ex layer-behaviour" role="button" tabindex="0" aria-expanded="false" aria-controls="ex-cmp" data-panel="ex-cmp">
           <div class="ex-thumb im flat"><img src="img/thumb-button.png" alt="Five button variants: primary, secondary, critical, warning and success"></div>
           <span class="tag">Behaviour</span><b>Components</b>
-          <p>Reusable interface elements, from buttons to the data grid, each documented with when to use it, its anatomy, a playground and accessibility notes.</p>
+          <p>Reusable interface elements, from buttons to data grids, with defined states, behaviour and APIs.</p>
           <span class="more">Open documentation <i>↗</i></span>
         </div>
         <div class="ex layer-context" role="button" tabindex="0" aria-expanded="false" aria-controls="ex-rec" data-panel="ex-rec">
           <div class="ex-thumb im"><img src="img/thumb-job-metric-card.png" alt="Job metric card showing scrap rate per hour, with each hour coloured against a shaded target zone"></div>
           <span class="tag">Context</span><b>Recipes</b>
-          <p>Recipes represent the most common component combinations, ready to use, from specialty cards to filter and table action bars.</p>
+          <p>Reusable combinations of existing components for recurring product needs, from specialty cards to filter and table action bars.</p>
           <span class="more">Open documentation <i>↗</i></span>
         </div>
         <div class="ex layer-context" role="button" tabindex="0" aria-expanded="false" aria-controls="ex-tpl" data-panel="ex-tpl">
           <div class="ex-thumb im sq"><img src="img/thumb-template-record.png" alt="Record details template with the side navigation, top bar and a centred stack of section cards"></div>
           <span class="tag">Context</span><b>Templates</b>
-          <p>Full-page scaffolds for index, record, settings and TV pages.</p>
+          <p>Full-page scaffolds for index, record, settings and TV views, providing consistent structure while leaving room for product-specific content.</p>
           <span class="more">Open documentation <i>↗</i></span>
         </div>
         <div class="ex layer-context" role="button" tabindex="0" aria-expanded="false" aria-controls="ex-rul" data-panel="ex-rul">
           <div class="ex-thumb rg"><div class="rg-card"><b>Button grouping</b><span>Use a divider between groups of buttons. Controls always sit furthest right.</span><img src="img/thumb-rule-grouping.png" alt="Two rows of grouped buttons, with the control buttons sitting furthest right"></div></div>
           <span class="tag">Context</span><b>Rules</b>
-          <p>Rules capture the design decisions that components and code can’t enforce on their own, covering interaction, layout and content.</p>
+          <p>Written guidance for interaction, layout and content, capturing design decisions that components and code can’t enforce on their own.</p>
           <span class="more">Open documentation <i>↗</i></span>
         </div>
         <div class="ex layer-decisions" role="button" tabindex="0" aria-expanded="false" aria-controls="ex-adr" data-panel="ex-adr">
           <div class="ex-thumb rg"><div class="rg-card"><b>0001 Token design</b><span>Accepted 2026-05-27 · Amended by 0051</span><span>Scope: the token pipeline and the scales that aren’t colour, type or radius. Not covered: colour (ADR 0047), typography (ADR 0050).</span></div></div>
           <span class="tag">Architecture</span><b>Decision records</b>
-          <p>Architectural decisions document the reasoning behind Spark UI: what we chose, why we chose it, and how those decisions evolve over time.</p>
+          <p>Numbered records documenting architectural decisions, their rationale, scope and how they evolve over time.</p>
           <span class="more">Open documentation <i>↗</i></span>
         </div>
       </div>
@@ -584,64 +590,68 @@
           <span class="tag">Documentation</span><b>Spark UI Storybook</b>
           <p>[Caption coming: what Storybook covers and how teams and AI use it.]</p>
         </section>
-        <section class="ex-panel" id="ex-cmp" hidden><span class="tag">Behaviour</span><b>Components</b><p>Components are reusable interface elements, each with its own states and behaviour.</p><p>Every component page covers usage guidance, anatomy, a playground, props and accessibility. The button, for example, has five variants, each with defined usage guidance, including one primary action per view.</p></section><section class="ex-panel" id="ex-tpl" hidden><span class="tag">Context</span><b>Templates</b><p>Templates are full-page scaffolds, each representing a page archetype. Teams choose one as the page’s skeleton and populate its regions with content.</p><p>Index is a list page built around the filters recipe and default data grid. Record details presents a single record as either a centred stack or a grid of section cards. Settings pairs fixed page navigation with configuration blocks. TV is designed for wall displays, with no navigation rail and a deeper inset to account for screen-edge cropping.</p></section><section class="ex-panel" id="ex-adr" hidden><span class="tag">Architecture</span><b>Decision records</b><p>Every architectural decision is documented in a numbered record, from token design and the Tailwind preset to how Kendo and Spark UI coexist.</p><p>Each record defines its scope and, just as importantly, what it doesn’t cover, with references to the records that address those areas. Amendments are linked, and superseded records remain in the log, preserving the reasoning behind decisions and how they evolve.</p></section>
-        <section class="ex-panel" id="ex-sig" hidden><span class="tag">Foundations</span><b>Colour architecture</b><p>Colour is organized by purpose, so every value on screen traces back to a deliberate decision.</p><h4 class="dz-sub">The palette</h4><ol class="dz-steps"><li><strong>Purpose.</strong> Colours are grouped by what they do: layout colours for basic interface elements, brand colours for identity, contextual colours that carry meaning and categorical colours for data visualization.</li><li><strong>Meaning.</strong> Contextual colours signal info, success, warning, critical and new. They come in two variants: the default set, and an alternative set that matches the signal lights often found in facilities.</li><li><strong>Scale.</strong> Each colour comes in brightness steps from 000 to 900.</li><li><strong>Step roles.</strong> Each step has a set job: 600 is the anchor, 300 is for borders, 100 for light backgrounds and 700 for ink.</li></ol><h4 class="dz-sub">Token architecture</h4><ol class="dz-steps"><li><strong>Raw tokens</strong> map directly to the palette, like color-orange-600. Products don’t use them directly.</li><li><strong>Semantic tokens</strong> are named by purpose, like ink-warning or surface-success, so a component asks for a meaning rather than a shade.</li><li><strong>Component tokens</strong> are a reserved escape hatch for one component’s special needs, like a card that needs its own background.</li></ol></section>
-        <section class="ex-panel" id="ex-rec" hidden><span class="tag">Context</span><b>Recipes</b><p>Recipes package existing components into reusable patterns that product teams need across the platform, such as filter bars, metric cards and configuration blocks. They provide ready-made combinations instead of requiring teams to assemble them from scratch.</p><p>Recipes never introduce new components or props. If a pattern needs either, it requires a component change. New recipes start as experimental and are promoted deliberately.</p><p>Each recipe addresses a pattern that teams had repeatedly rebuilt by hand.</p></section>
-        <section class="ex-panel" id="ex-rul" hidden><span class="tag">Context</span><b>Rules</b><p>Rules cover the judgement calls that components can’t enforce on their own. They cover three areas: interaction, layout and content writing.</p><p>Each rule explains what to do and why, outlines exceptions, and identifies the components it applies to. This gives designers, developers and AI a shared set of decisions and constraints.</p></section>
+        <section class="ex-panel" id="ex-cmp" hidden><span class="tag">Behaviour</span><b>Components</b><p>Every component is documented on its own page, covering usage guidance, anatomy, an interactive playground, its props and accessibility notes.</p><p>The guidance covers when to use a component, not just what it can do. The button, for example, has five variants, each with defined usage, including one primary action per view.</p></section><section class="ex-panel" id="ex-tpl" hidden><span class="tag">Context</span><b>Templates</b><p>Each template represents a page archetype. Teams choose one as the page’s skeleton and populate its regions with content.</p><p>Index is a list page built around the filters recipe and default data grid. Record details presents a single record as either a centred stack or a grid of section cards. Settings pairs fixed page navigation with configuration blocks. TV is designed for wall displays, with no navigation rail and a deeper inset to account for screen-edge cropping.</p></section><section class="ex-panel" id="ex-adr" hidden><span class="tag">Architecture</span><b>Decision records</b><p>Records cover everything from token design and the Tailwind preset to how Kendo and Spark UI coexist.</p><p>Each record defines its scope and, just as importantly, what it doesn’t cover, with references to the records that address those areas. Amendments are linked, and superseded records remain in the log, preserving the reasoning behind decisions and how they evolve.</p></section>
+        <section class="ex-panel" id="ex-sig" hidden><span class="tag">Foundations</span><b>Colour architecture</b><p>Every colour on screen traces back to a deliberate decision, from the palette it belongs to down to the token a component asks for.</p><h4 class="dz-sub">The palette</h4><ol class="dz-steps"><li><strong>Purpose.</strong> Colours are grouped by what they do: layout colours for basic interface elements, brand colours for identity, contextual colours that carry meaning and categorical colours for data visualization.</li><li><strong>Meaning.</strong> Contextual colours signal info, success, warning, critical and new. They come in two variants: the default set, and an alternative set that matches the signal lights often found in facilities.</li><li><strong>Scale.</strong> Each colour comes in brightness steps from 000 to 900.</li><li><strong>Step roles.</strong> Each step has a set job: 600 is the anchor, 300 is for borders, 100 for light backgrounds and 700 for ink.</li></ol><h4 class="dz-sub">Token architecture</h4><ol class="dz-steps"><li><strong>Raw tokens</strong> map directly to the palette, like color-orange-600. Products don’t use them directly.</li><li><strong>Semantic tokens</strong> are named by purpose, like ink-warning or surface-success, so a component asks for a meaning rather than a shade.</li><li><strong>Component tokens</strong> are a reserved escape hatch for one component’s special needs, like a card that needs its own background.</li></ol></section>
+        <section class="ex-panel" id="ex-rec" hidden><span class="tag">Context</span><b>Recipes</b><p>Each recipe addresses a pattern that teams had repeatedly rebuilt by hand, such as filter bars, metric cards and configuration blocks.</p><p>Recipes never introduce new components or props. If a pattern needs either, it requires a component change. New recipes start as experimental and are promoted deliberately.</p></section>
+        <section class="ex-panel" id="ex-rul" hidden><span class="tag">Context</span><b>Rules</b><p>Rules are organized into three areas: interaction, layout and content writing.</p><p>Each rule explains what to do and why, outlines exceptions, and identifies the components it applies to. Written in Markdown, they’re as readable for AI as for designers and developers, giving everyone the same set of decisions and constraints.</p></section>
       </div>
 
 
-      <h2>Building the system</h2>
+      <h3 class="sub">Building the system</h3>
       <div class="p">
-        <p>I owned the component requirements and backlog, and guided how each component was integrated, designed and maintained. Most were built on Kendo UI, but the approach varied depending on the component. Each one involved a series of decisions:</p>
+        <p>I owned the component requirements and backlog, and guided how components were designed, integrated and maintained. Although most were built on Kendo UI, each required decisions about how it should fit into Spark UI, what behaviour and API it should expose and where custom implementation was needed.</p>
         <ol class="steps">
-          <li><strong>Choose the integration approach</strong> Decide whether to wrap the Kendo component in Spark UI or export it directly.</li>
-          <li><strong>Define the API</strong> For wrapped components, decide which Kendo props to expose, which to leave out and which behaviours or components to build ourselves. Omitted props remained accessible through <code>kendoProps</code> — a deliberately discouraged escape hatch.</li>
-          <li><strong>Follow the architecture</strong> Build the component using the structure agreed with the chief architect.</li>
-          <li><strong>Document the decisions</strong> Capture architectural decisions and their rationale in ADRs, alongside component documentation.</li>
-          <li><strong>Review and validate</strong> Components went through an automated CI pipeline covering linting, type checks, unit and accessibility tests, Chromatic visual regression and Playwright end-to-end tests, followed by code review. Feedback that came up repeatedly became a written rule.</li>
+          <li><strong>Choose the integration approach</strong> For each component, decide whether to wrap the Kendo component in Spark UI or export it directly. The choice depended on how much customization, control and consistency the component required.</li>
+          <li><strong>Define the API</strong> For wrapped components, define which Kendo props to expose through the Spark UI API, which to keep internal and which behaviours or components to implement ourselves. Less common props remained accessible through <code>kendoProps</code>, a deliberate escape hatch that preserved flexibility without making the full Kendo API part of the public interface.</li>
+          <li><strong>Follow the architecture</strong> Implement each component within the agreed architecture, keeping its structure, dependencies and responsibilities consistent with the rest of the system.</li>
+          <li><strong>Document the decisions</strong> When implementation raised important design, architectural or technical questions, I documented the decisions and their rationale in ADRs. These records captured not just what we decided, but why, giving the team a shared reference as the system evolved.</li>
+          <li><strong>Review and validate</strong> Every pull request went through an automated CI pipeline covering linting, type checks, unit and accessibility tests, and Chromatic visual regression, followed by code review. I turned recurring feedback into written rules, making expectations explicit and reducing the need to revisit the same issues.</li>
         </ol>
       </div>
-      <p>Once the process was stable, I turned it into a Claude Code skill that guided component creation, generated the supporting files and opened the pull request.</p>
+      <p>Once the process was established, I encoded it in a Claude Code skill. It guided component creation, generated the supporting files and opened a pull request, bringing the architecture, documentation and quality checks into an AI-assisted workflow.</p>
       <p class="pull">My proudest moment was the first fully green pull request. The architecture, documentation, tests and automated pipeline were working together as one system.</p>
 
-      <h2>Governance</h2>
-      <p>Spark UI started centralized. At first, the system's knowledge sat with me, and the people using it shaped it through their feedback. The plan was to open the system up as it matured. Once the foundation was validated and adoption began to scale, it would move to a mixed model, with product teams contributing alongside the core team.</p>
+      <h3 class="sub">Governance</h3>
+      <p>Spark UI started with centralized ownership. I maintained control over its architecture, standards and contributions while gathering feedback from the teams using it. This helped establish a consistent foundation before opening up contributions.</p>
+      <p>As the system matured and adoption grew, I planned to introduce a shared ownership model, carrying forward governance practices developed through the previous design system. This included a structured contribution and review process that would allow product teams to contribute alongside the core team without fragmenting the system.</p>
 
-      <h2>Documentation and AI guidance</h2>
-      <p>The GitHub repository was the entry point to Spark UI. From there, Storybook brought the system's knowledge together in one place: foundations, components, recipes, templates, rules, experiments and live examples.</p>
-      <p>The goal was to make more than the components discoverable. The documentation captured how the system worked, how its pieces fit together and the design decisions behind them. That gave both the team and Claude Code a shared reference to work from.</p>
-      <p>I also created Claude Code skills for common tasks: adding a component, adding an icon and reviewing changes. These gave AI a repeatable way to work within the system rather than relying on prompts alone.</p>
-      <p>Spark UI's documentation wasn't an afterthought. It was part of the system itself — making its decisions available to the people and AI building with it.</p>
+      <h3 class="sub">Documentation and AI guidance</h3>
+      <p>The GitHub repository was the entry point to Spark UI. Storybook brought the system's knowledge together in one place: foundations, components, recipes, templates, rules, experiments and live examples.</p>
+      <p>The documentation went beyond explaining individual components. It captured how the system worked, how its parts fit together and the design decisions behind them. Alongside the source code, this gave designers, developers and Claude Code access to the same implementation and design knowledge.</p>
+      <p>I also created Claude Code skills for common tasks: adding a component, adding an icon and reviewing changes. These provided repeatable workflows, guiding AI to work within the system's architecture, conventions and documented rules rather than relying on prompts alone.</p>
+      <p>Documentation was part of the system itself, making its knowledge accessible to both the people and AI building with it.</p>
+      <h3 class="sub">Accessibility</h3>
+      <p>Accessibility was a system-wide requirement from the start. I set WCAG 2.2 AA as the target for Spark UI, including colour contrast, and built automated accessibility checks into the pull request pipeline.</p>
+      <p>As the platform evolved, stakeholder feedback led to a compromise on colour contrast in the default theme. I didn't want that compromise to become a permanent limitation, so I made an accessible alternative a condition of leaving beta.</p>
+      <p>The separation between styling and behaviour made this possible. I could provide an alternative theme with accessible colour contrast without changing the underlying components. I completed the theme before my role ended, although it hadn't shipped yet.</p>
 
-      <h2>Accessibility</h2>
-      <p>Our target was WCAG 2.2 AA, and the first release met it, including colour contrast. Every pull request ran automated accessibility checks.</p>
-      <p>Colour contrast became a point of contention later. Following pushback from some stakeholders, we relaxed the requirements in the default theme. My younger self would have fought that decision to the end. Instead, I set one condition: an accessible theme had to be ready before the product left beta.</p>
-      <p>Because styling was a separate layer, the accessible theme could be built without changing components. I had completed it by the time my role ended, but it hadn't shipped yet.</p>
-
-      <h2>Results</h2>
-      <p>When my role ended in November 2026, one of the three products on the new platform ran fully on Spark UI. The other two were in progress.</p>
-      <div class="stats">
-        <div><b>33%</b><span>platform coverage</span></div>
+      <h2 data-label="Results">Adoption across products</h2>
+      <p>Spark UI moved quickly from architecture into active product development, supporting both the migration of existing products and the creation of the new unified platform.</p>
+      <p>Within three months of its introduction, the first product was fully migrated to Spark UI. By November 2026, work was underway to bring the remaining two products onto the shared system.</p>
+      <p>Adoption was also extending into the new unified platform. The merged configuration experience had been built using Spark UI, and the core workflow page was nearing the end of its design phase, with implementation next.</p>
+      <h3 class="sub">A system built to scale</h3>
+      <p>The work resulted in a substantial design and development foundation, bringing together reusable interface elements, documented patterns and guidance, and a growing body of design and implementation decisions.</p>
+      <div class="stats even">
         <div><b>70</b><span>components</span></div>
-        <div><b>34</b><span>rules</span></div>
+        <div><b>34</b><span>design rules</span></div>
         <div><b>7</b><span>recipes</span></div>
-        <div><b>5</b><span>templates</span></div>
-        <div><b>62</b><span>architecture decision records</span></div>
-        <div><b>3</b><span>Claude Code skills</span></div>
+        <div><b>5</b><span>page templates</span></div>
+        <div><b>62</b><span>ADRs</span></div>
+        <div><b>3</b><span>skills</span></div>
       </div>
 
-      <h2>What I learned</h2>
-      <p><strong>I didn’t need to be an expert in everything.</strong> With the original design system, I designed the system while others built the front-end architecture. With Spark UI, I took on both the architecture and hands-on implementation, using Claude Code to help in areas I knew less well, mainly testing.</p>
-      <p>What made that safe wasn’t the AI. It was knowing where my knowledge was thin and putting checks in place: the chief architect’s review, a full test pipeline, and written rules every change had to follow.</p>
+      <h2 data-label="What I learned">What I learned</h2>
+      <p class="pull">I didn’t need to be an expert in everything.</p>
+      <p>Spark UI pushed me beyond my previous experience with design systems. With the previous system, I focused on design while developers handled the front-end architecture. This time, I took on both the architecture and hands-on implementation, using Claude Code to work through areas where I had less experience, particularly testing.</p>
+      <p>I learned that AI could extend what I was able to take on, but it didn’t remove the need for judgment or accountability. I had to recognize where my knowledge was limited and put the right safeguards in place: review from the chief architect, an automated test pipeline and written rules governing every change.</p>
 
       <h2>What's next</h2>
-      <p>Spark UI is still in its early stages. The next steps are:</p>
       <div class="p">
-        <ul>
-          <li><strong>An ownership model for decisions</strong> The 50+ architecture decision records had grown without pruning. The plan was for an expert in each area (design, front end and architecture) to own the decisions in that area, keeping the records current and useful.</li>
-          <li><strong>Component usage monitoring</strong> Tracking which components, recipes and templates teams actually use, to guide the roadmap and show where products drift from the system.</li>
-          <li><strong>Design Sandbox</strong> Spark UI is the foundation for a prompt-to-prototype tool that builds working interfaces from the system.</li>
+        <p>With the foundation in place, the next challenge was making Spark UI sustainable as adoption grew. My focus would shift towards maintaining the quality of the system, understanding how teams used it and extending its role in AI-driven product development.</p>
+        <ul class="steps flat">
+          <li><strong>Clear ownership of decisions</strong> Spark UI had accumulated 62 ADRs, creating a valuable record of design, architectural and implementation decisions. The next step was to establish ownership across design, front-end and architecture, with experts in each domain responsible for keeping decisions current, relevant and useful as the system evolved.</li>
+          <li><strong>Understanding system adoption</strong> The previous design system taught me the importance of understanding adoption, not just maintaining a library of components. My team had introduced usage monitoring to see which components teams were using and where gaps or inconsistencies were emerging.<p>I wanted to bring that capability into Spark UI, extending it beyond components to recipes and templates. This would provide visibility into how the system was being used across products, helping identify adoption gaps, guide the roadmap and prioritize improvements based on real usage.</p></li>
+          <li><strong>Extending the system through Design Sandbox</strong> Spark UI also provided the foundation for <a href="#design-sandbox">Design Sandbox</a>, a prompt-to-prototype tool that lets designers and product managers explore ideas using real system components and patterns.<p>The longer-term vision was to connect that workflow to the broader product development process, creating a shared working prototype that could evolve from early exploration and customer validation through requirements and implementation.</p></li>
         </ul>
       </div>
       <h2 class="related-title">Related case studies</h2>

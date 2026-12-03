@@ -21,11 +21,141 @@
     body.classList.toggle('reading', !!target);
 
     document.querySelectorAll('a.item[href^="#"]').forEach(function (link) {
-      if (link.getAttribute('href') === '#' + (target ? target.id : '')) link.setAttribute('aria-current', 'page');
+      var current = link.getAttribute('href') === '#' + (target ? target.id : '');
+      if (current) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
+      var li = link.parentNode;
+      var sub = li.querySelector('.toc-sub');
+      if (sub) { sub.classList.toggle('open', current); sub.inert = !current; }
     });
+    if (target) spy(target);
+    body.classList.remove('menu-open');   // opening a case study (or going home) folds the menu again
+    applyFocus();
     if (window.matchMedia('(max-width: 900px)').matches && target) target.scrollIntoView();
   }
+
+  // Sidebar sub-menu: the open case study's sections (01 · Introduction, 02 · Challenge …),
+  // built from its numbered h2s, with h3.sub sub-sections listed unnumbered beneath their section.
+  // Clicking scrolls the article; scrolling highlights the section.
+  function offsetIn(article, el) {
+    return el.getBoundingClientRect().top - article.getBoundingClientRect().top + article.scrollTop;
+  }
+  function spy(article) {
+    var links = article._toc;
+    if (!links) return;
+    var y = article.scrollTop + article.clientHeight * 0.25, active = links[0];
+    links.forEach(function (l) { if (l._h && offsetIn(article, l._h) <= y) active = l; });
+    if (article.scrollTop + article.clientHeight >= article.scrollHeight - 2) active = links[links.length - 1];
+    links.forEach(function (l) {
+      if (l === active) l.setAttribute('aria-current', 'location');
+      else l.removeAttribute('aria-current');
+      l.classList.toggle('in', l === active._parent);   // keep the parent section's number lit
+    });
+    article._active = active;
+    placeBar(article);
+  }
+  // Slide the pink marker on the sub-menu's left rule to the active row. Measured from layout
+  // boxes so it works inside nested lists.
+  function placeBar(article) {
+    var row = article._active && article._active.parentNode;
+    if (!row) return;
+    var top = row.getBoundingClientRect().top - article._list.getBoundingClientRect().top;
+    article._bar.style.transform = 'translateY(' + top + 'px)';
+    article._bar.style.height = row.firstElementChild.offsetHeight + 'px';
+  }
+  document.querySelectorAll('#spark-ui, .article.cs').forEach(function (article) {
+    var link = document.querySelector('a.item[href="#' + article.id + '"]');
+    var heads = article.querySelectorAll('.article-inner > h2:not(.related-title), .article-inner > h3.sub');
+    if (!link || !heads.length) return;
+    var sub = document.createElement('div');   // grid wrapper: animates 0fr -> 1fr to open
+    sub.className = 'toc-sub';
+    sub.inert = true;
+    var list = document.createElement('ol');
+    list.setAttribute('aria-label', 'Sections');
+    var bar = document.createElement('span');
+    bar.className = 'bar';
+    bar.setAttribute('aria-hidden', 'true');
+    list.appendChild(bar);
+    sub.appendChild(list);
+    article._bar = bar;
+
+    // Flatten into entries: numbered sections, and sub-sections lettered a, b, c … under their
+    // parent (the article's CSS counters show the full 03b, 03c …).
+    var entries = [{ h: null, label: 'Introduction' }], top = entries[0];
+    [].forEach.call(heads, function (h) {
+      if (h.tagName === 'H2') {
+        top = { h: h, label: h.dataset.label || h.textContent.trim().replace(/^The /, ''), subs: 0 };
+        entries.push(top);
+      } else {
+        // A labelled section ("03 · Approach") opens with its own titled part, so that title
+        // is sub-section a and the h3.subs follow as b, c … (the CSS counters match this).
+        if (!top.subs && top.h && top.h.dataset.label) entries.push({ h: top.h, label: top.h.textContent.trim(), parent: top, sub: ++top.subs });
+        entries.push({ h: h, label: h.textContent.trim(), parent: top, sub: ++top.subs });
+      }
+    });
+
+    var links = [], groups = [], num = 0, group = null;
+    entries.forEach(function (en, i) {
+      if (!en.parent) num++;
+      var h = en.h, a = document.createElement('a'), nn = String(num).padStart(2, '0');
+      a.href = '#' + article.id;
+      a.innerHTML = '<span class="n">' + nn + '</span>' +
+        (en.parent ? '<span class="sn">' + String.fromCharCode(96 + en.sub) + '</span>' : '') + '<span class="t"></span>';
+      a.querySelector('.t').textContent = en.label.charAt(0).toUpperCase() + en.label.slice(1);
+      a._h = h;
+      en.a = a;
+      if (en.parent) a._parent = en.parent.a;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        article.scrollTo({ top: h ? offsetIn(article, h) - 24 : 0, behavior: 'smooth' });
+      });
+      var li = document.createElement('li');
+      li.style.setProperty('--i', i);           // stagger the fade-in
+      li.appendChild(a);
+      if (en.parent) {
+        // Sub-sections live in a foldable group inside their section's row.
+        if (!group || group._top !== en.parent.a) {
+          group = document.createElement('div');
+          group.className = 'toc-group';
+          group._top = en.parent.a;
+          group.appendChild(document.createElement('ol'));
+          en.parent.a.parentNode.appendChild(group);
+          group.addEventListener('transitionend', function () { placeBar(article); });
+          groups.push(group);
+        }
+        li.className = 'sub';
+        group.firstChild.appendChild(li);
+      } else {
+        list.appendChild(li);
+      }
+      links.push(a);
+    });
+    article._toc = links;
+    article._groups = groups;
+    article._list = list;
+    link.parentNode.appendChild(sub);
+    article.addEventListener('scroll', function () { spy(article); }, { passive: true });
+  });
+
+  // Reading focus: while a case study is open, only it and its sections show in the sidebar.
+  // "Other work" expands the full menu in place. Folded entries are made inert so the keyboard skips them.
+  var allWork = document.querySelector('.all-work');
+  function applyFocus() {
+    var folded = body.classList.contains('reading') && !body.classList.contains('menu-open') &&
+      window.matchMedia('(min-width: 901px)').matches;
+    allWork.setAttribute('aria-expanded', String(body.classList.contains('menu-open')));
+    document.querySelectorAll('.sections .section').forEach(function (sec) {
+      var hasCurrent = !!sec.querySelector('a.item[aria-current]');
+      sec.inert = folded && !hasCurrent;
+      sec.querySelectorAll(':scope > ul > li').forEach(function (li) {
+        li.inert = folded && !li.querySelector(':scope > a.item[aria-current]');
+      });
+    });
+  }
+  allWork.addEventListener('click', function () {
+    body.classList.toggle('menu-open');
+    applyFocus();
+  });
 
   // Logo goes back to the intro.
   document.querySelector('.logo').addEventListener('click', function (e) {

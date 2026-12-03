@@ -77,6 +77,43 @@ span.item { color: var(--black); cursor: default; }   /* no page yet: not styled
 a.item:hover { text-decoration: none; }
 a.item:hover span { text-decoration: underline; }
 
+/* Sub-menu of the open case study's sections (built in home.js) */
+.toc-sub { display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows var(--open) var(--ease), opacity var(--open) var(--ease); }
+.toc-sub.open { grid-template-rows: 1fr; opacity: 1; }
+.toc-sub > ol { position: relative; min-height: 0; overflow: hidden; list-style: none; margin: 0 0 0 19.5px; padding: 0 0 0 12px;
+  border-left: 1px solid #e8e8e8; display: flex; flex-direction: column; }
+.toc-sub > ol > li:first-of-type { margin-top: 4px; }
+.toc-sub > ol > li:last-child { margin-bottom: 8px; }
+.toc-sub li { opacity: 0; transform: translateX(-6px);
+  transition: opacity calc(var(--open) * .5) var(--ease), transform calc(var(--open) * .5) var(--ease); }
+.toc-sub.open li { opacity: 1; transform: none; transition-delay: calc(var(--i) * var(--open) / 24); }
+.toc-sub .bar { position: absolute; left: -1px; top: 0; width: 2px; height: 0; background: var(--pink);
+  transition: transform calc(var(--open) * .5) var(--ease), height calc(var(--open) * .5) var(--ease); }
+.toc-sub a { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; font-size: 14px; line-height: 20px; color: #808080; text-decoration: none;
+  transition: color .2s var(--ease); }
+.toc-sub .n, .toc-sub .dot { transition: color .2s var(--ease); }
+
+/* While reading a case study, dim the other entries in the sidebar; hover brings one back. */
+.sections .item, .section h2 { transition: opacity var(--open) var(--ease), filter var(--open) var(--ease); }
+body.reading .sections .item:not([aria-current]),
+body.reading .section h2 { opacity: .35; filter: grayscale(1); }   /* pink links and bullets turn grey */
+body.reading .sections a.item:not([aria-current]):hover { opacity: 1; filter: none; transition-duration: .15s; }
+.toc-sub .n, .toc-sub .dot { font: 500 12px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em; }
+.toc-sub .dot { color: #c4c4c4; }
+.toc-sub a:hover .t { color: #111; text-decoration: underline; }
+.toc-sub a[aria-current] { color: #111; }
+.toc-sub a[aria-current] .n, .toc-sub a[aria-current] .dot,
+.toc-sub a.in .n, .toc-sub a.in .dot { color: var(--pink); }
+.toc-sub a.in { color: #111; }
+/* Sub-sections: no number, text lines up under the parent's label */
+.toc-sub li.sub .n { visibility: hidden; }   /* keeps the letter in line with the section label */
+/* Sub-sections: always listed, same type, spacing and grey as the sections */
+.toc-group > ol { list-style: none; margin: 0; padding: 0; }
+.toc-sub .sn { flex: none; font: 500 12px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em; color: #b3b3b3; transition: color .2s var(--ease); }
+.toc-sub a[aria-current] .sn { color: var(--pink); }
+@media (max-width: 900px) { .toc-sub { display: none; } }
+
 .contact { font-size: 16px; line-height: 32px; display: flex; flex-direction: column; padding: 32px 0 120px; }  /* pb 120 */
 
 /* ---------- Article column (scrolls on its own) ---------- */
@@ -232,10 +269,21 @@ a.item:hover span { text-decoration: underline; }
 /* ---------- Spark UI page design ---------- */
 /* Numbered sections with more air above each title */
 :is(#spark-ui, .article.cs) .article-inner { counter-reset: sec; }
+:is(#spark-ui, .article.cs) .article-inner { counter-reset: sec 1; } /* intro counts as 01, matching the sidebar sub-menu */
 :is(#spark-ui, .article.cs) h2 { counter-increment: sec; margin-top: 40px; }
 :is(#spark-ui, .article.cs) h2::before {
   content: counter(sec, decimal-leading-zero); display: block; margin-bottom: 8px;
   font-size: 14px; line-height: 16px; font-weight: 500; letter-spacing: .08em; color: var(--pink);
+}
+:is(#spark-ui, .article.cs) h2[data-label]::before { content: counter(sec, decimal-leading-zero) " · " attr(data-label); }
+/* Sub-sections (h3.sub) are lettered within their section: 03a, 03b … */
+:is(#spark-ui, .article.cs) h2 { counter-reset: subsec; }
+/* A labelled section opens with its own titled part (a), so its sub-sections start at b */
+:is(#spark-ui, .article.cs) h2[data-label] { counter-reset: subsec 1; }
+:is(#spark-ui, .article.cs) .article-inner > h3.sub { counter-increment: subsec; }
+:is(#spark-ui, .article.cs) .article-inner > h3.sub::before {
+  content: counter(sec, decimal-leading-zero) counter(subsec, lower-alpha); display: block; margin-bottom: 8px;
+  font: var(--label); letter-spacing: .06em; color: var(--t-accent);
 }
 
 /* Hero: exploded isometric stack of the four layers (echoes the home illustration) */
@@ -462,6 +510,13 @@ body.reading .fade-bottom { opacity: 1; }
 
 /* h2 */
 :is(#spark-ui, .article.cs) h2 { font: var(--h2); color: var(--t-ink); }
+:is(#spark-ui, .article.cs) .article-inner > h3 { font: var(--h3); color: var(--t-ink); margin: 32px 0 8px; }
+:is(#spark-ui, .article.cs) .article-inner > p + h3 { margin-top: 8px; }   /* p already has 40px below it */
+/* Sub-section of a numbered section (e.g. Approach > Architecture): looks like an h2, but unnumbered */
+:is(#spark-ui, .article.cs) .article-inner > h3.sub { font: var(--h2); letter-spacing: -0.01em; color: var(--t-ink); margin: 40px 0 0; }
+/* Space between a section title and its text */
+:is(#spark-ui, .article.cs) .article-inner > h2:not(.related-title),
+:is(#spark-ui, .article.cs) .article-inner > h3.sub { margin-bottom: 16px; }
 
 /* h3: every item title */
 :is(#spark-ui, .article.cs) .phases b, :is(#spark-ui, .article.cs) .ex b, :is(#spark-ui, .article.cs) .parts dt,
@@ -471,6 +526,8 @@ body.reading .fade-bottom { opacity: 1; }
 
 /* quote */
 :is(#spark-ui, .article.cs) p.pull { font: var(--quote); color: var(--t-ink); }
+/* A quote that opens a section sits closer to its title and text */
+:is(#spark-ui, .article.cs) .article-inner > h2 + p.pull { margin: 24px 0 40px; }
 
 /* body */
 :is(#spark-ui, .article.cs) p, :is(#spark-ui, .article.cs) .p, :is(#spark-ui, .article.cs) .p > p { font: var(--body); color: var(--t-ink); }
@@ -630,6 +687,22 @@ body.reading .fade-bottom { opacity: 1; }
 :is(#spark-ui, .article.cs) .stats > div { border-top: 0; padding-top: 0; }
 :is(#spark-ui, .article.cs) .stats span { margin-top: 8px; }
 :is(#spark-ui, .article.cs) .stats > div:first-child span { margin-top: 12px; }
+/* .stats.even: a row of equal metrics, no lead figure and no boxes */
+:is(#spark-ui, .article.cs) .stats.even {
+  grid-template-columns: repeat(6, 1fr); gap: 28px 16px; align-items: start;
+  margin: 0 0 80px; padding: 0;   /* the intro paragraph above already has 40px below it */
+}
+@media (max-width: 1200px) { :is(#spark-ui, .article.cs) .stats.even { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { :is(#spark-ui, .article.cs) .stats.even { grid-template-columns: repeat(2, 1fr); } }
+:is(#spark-ui, .article.cs) .stats.even > div,
+:is(#spark-ui, .article.cs) .stats.even > div:first-child {
+  grid-row: auto; grid-column: auto; align-self: stretch;
+  padding: 0; text-align: left; border: 0;
+}
+:is(#spark-ui, .article.cs) .stats.even > div b,
+:is(#spark-ui, .article.cs) .stats.even > div:first-child b { font-size: 44px; line-height: 44px; color: #5A5D62; }   /* title slate grey */
+:is(#spark-ui, .article.cs) .stats.even > div span,
+:is(#spark-ui, .article.cs) .stats.even > div:first-child span { font: var(--label); line-height: 15px; letter-spacing: .06em; color: var(--t-g500); margin-top: 10px; }
 
 /* Inside the layers: click a card to expand its detail panel below the row */
 :is(#spark-ui, .article.cs) .examples .ex[data-panel] { cursor: pointer; transition: border-color .15s; }
@@ -1356,7 +1429,8 @@ body.reading .featured { transform: translateY(8px); }
 :is(#spark-ui, .article.cs) .stats.s4 b { font-size: 40px !important; line-height: 48px !important; white-space: nowrap; }
 :is(#spark-ui, .article.cs) .stats.s4 span { font-size: 12px; line-height: 17px; }
 .article.cs .p ul.multi li p { margin-top: 10px; }
-:is(#spark-ui, .article.cs) .p ul.multi li p { font: inherit; color: inherit; margin: 10px 0 0; padding: 0; }
+:is(#spark-ui, .article.cs) .p ul.multi li p,
+:is(#spark-ui, .article.cs) .p ol.steps li p { font: inherit; color: inherit; margin: 10px 0 0; padding: 0; }
 
 /* Spark UI architectural decisions overlay */
 .docpage.pb.ad .dp-main { max-width: 1040px; }
@@ -1669,3 +1743,67 @@ body.reading .featured { transform: translateY(8px); }
 /* Related case studies: available ones read as clickable */
 :is(#spark-ui, .article.cs) .rel[href] { transition: border-color .15s, box-shadow .15s; }
 :is(#spark-ui, .article.cs) .rel[href]:hover { border-color: var(--pink); box-shadow: 0 6px 20px rgba(255,41,169,.10); }
+
+/* Bulleted steps (ul.steps): same divided rows as the numbered steps, with the sidebar's
+   triangle bullet in pink instead of a number. */
+:is(#spark-ui, .article.cs) .p ul.steps { list-style: none; padding: 0; margin-top: 24px; border-top: 1px solid #eeeeee; max-width: none; }
+:is(#spark-ui, .article.cs) .p ul.steps li {
+  position: relative; padding: 20px 0 20px 64px; margin: 0; border-bottom: 1px solid #eeeeee;
+  font: var(--small); color: var(--t-g700);
+}
+:is(#spark-ui, .article.cs) .p ul.steps li::before {
+  content: ""; position: absolute; left: 20px; top: 29.5px; width: 11px; height: 11px;
+  background: var(--t-accent); transform: rotate(-45deg);
+  -webkit-mask: url(../img/bullet.svg) center / 11px 11px no-repeat; mask: url(../img/bullet.svg) center / 11px 11px no-repeat;
+}
+:is(#spark-ui, .article.cs) .p ul.steps li strong { display: block; font: var(--h3); color: var(--t-ink); }   /* beats the plain-list rule that sets strong to body text */
+:is(#spark-ui, .article.cs) .p ul.steps li p { font: inherit; color: inherit; margin: 10px 0 0; padding: 0; }
+:is(#spark-ui, .article.cs) .p ul.steps.flat { border-top: 0; }
+:is(#spark-ui, .article.cs) .p ul.steps.flat li:last-child { border-bottom: 0; }
+@media (max-width: 900px) {
+  :is(#spark-ui, .article.cs) .p ul.steps li { padding-left: 44px; }
+  :is(#spark-ui, .article.cs) .p ul.steps li::before { left: 12px; }
+}
+/* Steps lists (numbered and bulleted): a rule above, between and below the items */
+:is(#spark-ui, .article.cs) .p :is(ol, ul).steps,
+:is(#spark-ui, #nds, .article.cs) .p :is(ol, ul).steps.flat { border-top: 1px solid #eeeeee; }
+:is(#spark-ui, .article.cs) .p :is(ol, ul).steps > li:last-child,
+:is(#spark-ui, #nds, .article.cs) .p :is(ol, ul).steps.flat > li:last-child { border-bottom: 1px solid #eeeeee; }
+/* Fact values with more than one paragraph (e.g. Spark UI's Role) */
+:is(#spark-ui, .article.cs) .facts dd p { font: inherit; color: inherit; margin: 0; padding: 0; max-width: none; }
+:is(#spark-ui, .article.cs) .facts dd p + p { margin-top: 10px; }
+
+/* ---------- Reading focus: while a case study is open, the sidebar shows only that case study
+   and its sections. "All work" expands the full menu in place. Desktop only. ---------- */
+.all-work { display: none; }
+@media (min-width: 901px) {
+  .all-work {
+    display: flex; align-items: center; gap: 6px; margin: 0 0 12px; padding: 4px 0; border: 0; background: none; cursor: pointer;
+    font: 500 12px/16px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #808080;
+    max-height: 0; opacity: 0; overflow: hidden; pointer-events: none;
+    transition: max-height var(--open) var(--ease), opacity var(--open) var(--ease), margin var(--open) var(--ease), color .15s var(--ease);
+  }
+  .all-work:hover { color: #111; }
+  /* Closed eye while other work is hidden, open eye once it is shown */
+  .all-work svg { width: 14px; height: 14px; flex: none; }
+  .all-work .eye-on, .all-work[aria-expanded="true"] .eye-off { display: none; }
+  .all-work[aria-expanded="true"] .eye-on { display: block; }
+  body.reading .all-work { max-height: 32px; opacity: 1; pointer-events: auto; }
+
+  /* Everything that can fold away animates its height, fade and spacing */
+  .sections { transition: gap var(--open) var(--ease); }
+  .sections .section, .section h2, .section > ul, .section > ul > li:not(:has(> a.item[aria-current])) {
+    transition: max-height var(--open) var(--ease), opacity var(--open) var(--ease), margin var(--open) var(--ease), gap var(--open) var(--ease);
+  }
+  .sections .section { max-height: 2400px; }
+  .section h2 { max-height: 40px; }
+  .section > ul > li:not(:has(> a.item[aria-current])) { max-height: 80px; }
+
+  body.reading:not(.menu-open) .sections { gap: 0; }
+  body.reading:not(.menu-open) .section:not(:has(a.item[aria-current])),
+  body.reading:not(.menu-open) .section h2,
+  body.reading:not(.menu-open) .section > ul > li:not(:has(> a.item[aria-current])) {
+    max-height: 0; opacity: 0; overflow: hidden; margin: 0; pointer-events: none;
+  }
+  body.reading:not(.menu-open) .section > ul { gap: 0; }
+}
