@@ -1790,10 +1790,10 @@ body.reading .featured { transform: translateY(8px); }
   }
   .all-work:hover { color: #333; border-color: #d6d6d6; background: #fafafa; }
   .all-work:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
-  /* Closed eye while other work is hidden, open eye once it is shown */
+  /* The icon shows the action: open eye to show the other work, closed eye to hide it again */
   .all-work svg { width: 13px; height: 13px; flex: none; margin-top: -1px; }
-  .all-work .eye-on, .all-work[aria-expanded="true"] .eye-off { display: none; }
-  .all-work[aria-expanded="true"] .eye-on { display: block; }
+  .all-work .eye-off, .all-work[aria-expanded="true"] .eye-on { display: none; }
+  .all-work[aria-expanded="true"] .eye-off { display: block; }
   body.reading .all-work { max-height: 32px; opacity: 1; pointer-events: auto; padding: 4px 10px 4px 8px; border-width: 1px; }   /* no space taken when hidden */
   /* On the open case study's title row, pinned to the right of the title */
   .sections li:has(> .all-work) { position: relative; }
