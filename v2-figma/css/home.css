@@ -720,6 +720,9 @@ body.reading .fade-bottom { opacity: 1; }
 }
 @media (max-width: 1200px) { :is(#spark-ui, .article.cs) .stats.even { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) { :is(#spark-ui, .article.cs) .stats.even { grid-template-columns: repeat(2, 1fr); } }
+/* Four metrics: spread across the full row on wide screens, a 2×2 grid below that (never 3 + 1) */
+:is(#spark-ui, .article.cs) .stats.even:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1200px) { :is(#spark-ui, .article.cs) .stats.even:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); } }
 :is(#spark-ui, .article.cs) .stats.even > div,
 :is(#spark-ui, .article.cs) .stats.even > div:first-child {
   grid-row: auto; grid-column: auto; align-self: stretch;
