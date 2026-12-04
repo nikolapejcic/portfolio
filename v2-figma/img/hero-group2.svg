@@ -1,7 +1,8 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="74.2419" height="384.847" viewBox="0 0 74.2419 384.847" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Square isometric base (all base edges 42.86, same footprint as Group 3), 2026-12-04. Was an uneven Figma box. -->
 <g id="Group 2">
-<path id="Rectangle 3" d="M31.7033 49.1291L74.2418 20.3976V356.109L31.7033 384.84V49.1291Z" fill="#FFCEEB"/>
-<path id="Rectangle 4" d="M9.79754e-05 28.838L31.7033 49.1291V384.847L9.79754e-05 364.556V28.838Z" fill="#FFC1E7"/>
-<path id="Rectangle 5" d="M42.5386 0L74.2419 20.4219L31.7033 49.198L0 28.7761L42.5386 0Z" fill="#FFCBEB"/>
+<path id="Right" d="M37.121 42.8638L74.2419 21.4319V363.415L37.121 384.847V42.8638Z" fill="#FFCEEB"/>
+<path id="Left" d="M0 21.4319L37.121 42.8638V384.847L0 363.415V21.4319Z" fill="#FFC1E7"/>
+<path id="Top" d="M37.121 0L74.2419 21.4319L37.121 42.8638L0 21.4319L37.121 0Z" fill="#FFCBEB"/>
 </g>
 </svg>

@@ -397,7 +397,7 @@ body.reading.menu-open .sections .item:not([aria-current])::before { opacity: .3
 }
 .hero > div { position: absolute; }
 .hero .g1 { left: 0; top: 49px; width: 177.742px; height: 207.037px; }
-.hero .g2 { left: 73px; top: 0; width: 74.242px; height: 384.847px; }
+.hero .g2 { left: 113px; top: 64px; width: 74.242px; height: 384.847px; }
 .hero .g3 { left: 480px; top: 226.62px; width: 74.242px; height: 85.7275px; }
 .hero .name {                                             /* box 567.749 x 340.998, centred at (309.87, 267.5) */
   left: calc(309.87px - 283.874px); top: calc(267.5px - 170.499px);
