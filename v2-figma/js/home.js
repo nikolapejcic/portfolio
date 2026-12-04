@@ -91,8 +91,9 @@
       } else {
         // A labelled section ("03 · Approach") opens with its own titled part, so that title
         // is sub-section a and the h3.subs follow as b, c … (the CSS counters match this).
-        if (!top.subs && top.h && top.h.dataset.label) entries.push({ h: top.h, label: top.h.textContent.trim(), parent: top, sub: ++top.subs });
-        entries.push({ h: h, label: h.textContent.trim(), parent: top, sub: ++top.subs });
+        // A data-hub section only introduces its sub-sections, so they start at a.
+        if (!top.subs && top.h && top.h.dataset.label && !top.h.hasAttribute('data-hub')) entries.push({ h: top.h, label: top.h.textContent.trim(), parent: top, sub: ++top.subs });
+        entries.push({ h: h, label: h.dataset.label || h.textContent.trim(), parent: top, sub: ++top.subs });
       }
     });
 
