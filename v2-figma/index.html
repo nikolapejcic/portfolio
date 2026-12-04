@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@300;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/home.css">
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8d714efac5474192a0075c2e20bc6090"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -63,7 +63,7 @@
 <main class="main">
   <section class="featured" aria-label="Introduction and featured case studies">
     <div class="home-intro">
-      <p class="lead-p"><strong>I lead <em>design</em>. I build <em>systems</em>. I put AI to work.</strong></p>
+      <p class="lead-p"><strong>I lead <em>design</em>, build <em>systems</em>, and put AI to work.</strong></p>
       <p class="sub">Over 15 years, I've designed complex B2B software and built the teams, practices and systems that help design scale. During nine years at Nulogy, I grew from Product Designer through DesignOps and design systems into Product Design Manager, building the design practice, leading a multidisciplinary team and evolving design systems. More recently, I've focused on building the infrastructure, tools and workflows that enable AI-driven product development.</p>
     </div>
     <p class="f-label">Featured case studies</p>
@@ -92,7 +92,68 @@
   <!-- Page 1 -->
   <article class="article scroll draft cs" id="design-sandbox">
     <div class="article-inner">
-      <h1>Design Sandbox: From design intent to a <em>working prototype</em></h1>
+      <h1 class="tv"><span class="tv-name">Design Sandbox</span><span class="tv-sep">: </span><span class="tv-rest">From design intent to <em>interactive prototypes</em></span></h1>
+      <p>Design Sandbox turns design intent into interactive, code-based prototypes. Describe what you want to build in a prompt, paste a screenshot or upload a sketch, and Claude generates a working React interface using Spark UI’s components, patterns and rules.</p>
+      <p>Instead of moving through successive stages of fidelity, teams can go directly from an idea to a realistic, interactive prototype. The same prototype supports design exploration, concept validation, usability testing and developer handoff.</p>
+      <p>Designers no longer need to manually create mockups or write detailed specifications. PMs and others without deep design expertise can bring their ideas to life and explore them independently. Design-system gaps are automatically identified as prototypes are generated, while developers get coded front-end interfaces they can use as a starting point for implementation.</p>
+      <figure class="cs-art"><img src="img/art-sandbox-v2.svg" alt=""></figure>
+      <dl class="facts"><div><dt>Role</dt><dd>Concept, UX, architecture and implementation</dd></div><div><dt>Team</dt><dd>Me + <svg class="team-logo" role="img" aria-label="Claude Code" viewBox="0 0 24 24"><path fill="#D97757" d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg></dd></div><div><dt>Timeline</dt><dd>August–September 2026</dd></div><div><dt>Built with</dt><dd>Claude Code, React, Vite and Spark UI</dd></div><div class="span2 sb-link"><dt>Links</dt><dd><a href="work/spark-job.html" target="_blank" rel="noopener">Job page prototype <span aria-hidden="true">↗</span></a></dd></div></dl>
+      <h2 data-label="Challenge">The problem with the existing workflow</h2>
+      <p>For years, we designed in Figma, which meant maintaining two sources of truth: the same components in a Figma library for designers and a React library for developers. Keeping them aligned took effort a lean team couldn’t afford, so we eventually stopped maintaining the Figma library.</p>
+      <p>A bigger inefficiency was how we moved ideas towards implementation. Our workflow had three distinct stages. For concept validation, we’d create a low-fidelity design detailed enough to communicate an idea. For usability testing, we’d build a separate, higher-fidelity design with realistic interactions. For developer handoff, we’d produce specifications, annotations and acceptance criteria to explain what needed to be built.</p>
+      <p>The same idea was effectively recreated at each stage. Designers spent time producing and maintaining multiple representations, while developers still had to interpret the documentation and recreate the interfaces in code.</p>
+      <p>We needed a way to move directly from an idea to a realistic, interactive interface that could serve all three purposes.</p>
+      <h2 data-label="How it works">From prompt to prototype</h2>
+      <div class="p"><ol class="steps flat"><li><strong>Choose a template and describe the workflow</strong> Start by selecting an available template, then prompt Claude with the main workflows, interactions and labels you want to include. You can also paste a screenshot or upload a sketch as a visual reference.</li><li><strong>Generate a working interface</strong> Claude uses Spark UI’s components, recipes, templates and rules to generate an interactive React prototype. The generated interface follows the same design-system foundations as the product.</li><li><strong>Refine, configure and validate</strong> Continue prompting Claude to refine the existing prototype, explore alternative layouts and interaction patterns, and configure specific application states. Interact with the interface and test different scenarios without rebuilding designs at different fidelity levels.</li><li><strong>Save, share and hand off</strong> Prototypes are saved automatically and can be downloaded or shared. Developers can copy the generated JSX from the code tab as a starting point for implementation. The Gaps tab automatically captures deviations from Spark UI rules, making them visible for review and future design-system improvements.</li></ol></div>
+      <h2 data-label="Beyond the prototype">Beyond prototyping</h2>
+      <div class="p">
+        <p>Design Sandbox started as a way to speed up prototyping, but it also changed how different disciplines can contribute to product design, how ideas move towards implementation and how we evolve the design system.</p>
+        <ul class="steps flat"><li><strong>Make prototyping accessible across disciplines</strong> Designers are no longer the only ones who can create working prototypes. PMs and colleagues from other disciplines can bring product ideas to life, explore them independently and contribute to shaping solutions without relying on designers to create mockups for them.</li><li><strong>Give developers a working starting point</strong> The prototype includes generated React code, available in the Sandbox’s code tab. Developers can copy the JSX and use it as a starting point for implementation, rather than recreating the interface from static designs and specifications.</li><li><strong>Turn design-system gaps into opportunities</strong> Claude automatically identifies when a request deviates from Spark UI rules. It explains the deviation and offers a supported alternative, leaving the user to decide how to proceed. Accepted deviations are recorded in the Gaps tab, making limitations visible and providing input for future design-system improvements.</li></ul>
+      </div>
+      <h2 data-label="Architecture">Architecture and implementation</h2>
+      <p>The key architectural decision was to give Claude enough structure and guidance to generate working prototypes without having to build an entire application from scratch.</p>
+      <h3 class="sub">Application scaffold and workspace</h3>
+      <p>Each prototype starts from a predefined Vite application scaffold. Rather than generating the entire application from scratch, Claude builds the product-specific interface within an established structure.</p>
+      <p>The scaffold provides the technical foundation and the surrounding Sandbox experience, including project navigation, prototype management, configuration controls, code access and design-system gap tracking. This keeps the workspace consistent while allowing each prototype to evolve independently.</p>
+      <h3 class="sub">Spark UI as the source of truth</h3>
+      <p>Claude has access to Spark UI’s components, recipes, templates and documentation. These provide the building blocks for generating interfaces, along with guidance on their intended use and behaviour.</p>
+      <p>Rather than inventing new patterns, Claude works within the existing design system, drawing on established assets wherever possible.</p>
+      <h3 class="sub">Claude skills and design rules</h3>
+      <p>I built Claude skills to help it discover and use available Spark UI components, recipes and templates appropriately. Alongside these, I established explicit design rules that guide how those assets are combined into complete interfaces.</p>
+      <p>Together, they give Claude the knowledge and guidance needed to generate interfaces that are consistent with the design system.</p>
+      <h2 data-label="In practice">Putting it into practice</h2>
+      <p>The unified job page became a real-world test for the Sandbox. We used it to explore different layouts and information hierarchies, then put realistic, interactive prototypes in front of customers and stakeholders to validate the concepts.</p>
+      <p>The process helped us uncover how different roles interacted with the same information and what they needed from the interface. It also demonstrated how the Sandbox could support meaningful product decisions before implementation.</p>
+      <p><a href="work/spark-job.html" target="_blank" rel="noopener">Explore the unified job page prototype <span aria-hidden="true">↗</span></a></p>
+      <h2 data-label="Origins">From hackathon idea to working tool</h2>
+      <p>The idea for Design Sandbox started at a company hackathon in 2025. I pitched the concept and led a team of three to build an early AI-powered prototyping tool using Cursor and our existing design system.</p>
+      <p>The prototype demonstrated how AI could turn design intent into working interfaces. It won the hackathon and was later presented to our parent investment group as an example of AI in product development.</p>
+      <p>In 2026, I revisited the idea and built the current Sandbox from the ground up, with a more robust architecture, deeper Spark UI integration and a workflow designed for everyday product development.</p>
+      <h2 data-label="Outcomes">Outcomes and adoption</h2>
+      <p>Design Sandbox has replaced Figma as the design team’s prototyping tool, and it is starting to spread beyond design.</p>
+      <div class="stats even">
+        <div><b>~20</b><span>prototypes created</span></div>
+        <div><b>3</b><span>designers using it</span></div>
+        <div><b>2</b><span>PMs piloting it</span></div>
+        <div><b>Q1 2025</b><span>last prototype created in Figma</span></div>
+      </div>
+      <h3 class="sub">From idea to implementation</h3>
+      <p>Designers no longer recreate the same idea for validation, testing and handoff, and developers start from working code instead of interpreting specifications.</p>
+      <h3 class="sub">Earlier design-system feedback</h3>
+      <p>Design-system gaps that previously surfaced during implementation are now identified while exploring and designing solutions. Prototyping information-dense pages, for example, showed that Spark UI’s grid details template was too spacious for some use cases, and the system gained a condensed layout option alongside the default.</p>
+      <h2 data-label="What’s next">What’s next</h2>
+      <div class="p">
+        <p>The next step is to make Design Sandbox a standalone experience, independent of the Claude interface, making it easier for designers, PMs and other team members to use as part of their everyday workflow.</p>
+        <ul class="steps flat"><li><strong>Share prototypes for research</strong> Enable prototypes to be shared through links, allowing customers and research participants to access and interact with them. This would make it easier to use working prototypes in usability testing and concept validation.</li><li><strong>Bring requirements into the workflow</strong> Explore how Claude could generate draft requirements and acceptance criteria from a prototype, giving designers and PMs a starting point to refine before development.</li><li><strong>Move closer to implementation</strong> Bring generated code closer to the product codebase, reducing the manual work involved in transferring a prototype into development.</li></ul>
+      </div>
+      <h2 class="related-title">Related case studies</h2>
+      <div class="related"><a class="rel" href="#spark-ui"><span class="tag">2026</span><b>Spark UI</b><p>The design system behind the Sandbox: code-first, with design knowledge structured for people and AI.</p><span class="go">Read the case study →</span></a><a class="rel" href="#nds"><span class="tag">2018–2025</span><b>Nulogy Design System (NDS)</b><p>The first design system, and the process that brought product teams into building it.</p><span class="go">Read the case study →</span></a></div>
+    </div>
+  </article>
+  <!-- Backup of the previous Design Sandbox copy (2026-12-03), kept for side-by-side comparison: #design-sandbox-v1, not in the sidebar -->
+  <article class="article scroll draft cs" id="design-sandbox-v1">
+    <div class="article-inner">
+      <h1 class="tv"><span class="tv-name">Design Sandbox</span><span class="tv-sep">: </span><span class="tv-rest">From design intent to a <em>working prototype</em></span></h1>
       <p>A prompt-to-prototype tool built on Spark UI. Describe a page, or upload a screenshot, sketch or wireframe, and Claude turns it into a working React prototype using the design system’s components, recipes, templates and rules. Designers and PMs use it to explore ideas, validate concepts, run usability tests and hand off to developers.</p>
       <figure class="cs-art"><img src="img/art-sandbox-v2.svg" alt=""></figure>
       <dl class="facts"><div class="span2"><dt>Outcome</dt><dd>Idea to developer handoff 8× faster than the conventional way</dd></div><div><dt>Role</dt><dd>Designed and built it end to end</dd></div><div><dt>Team</dt><dd>Me + <svg class="team-logo" role="img" aria-label="Claude Code" viewBox="0 0 24 24"><path fill="#D97757" d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg></dd></div><div><dt>Timeline</dt><dd>About two weeks, August–September 2026</dd></div><div><dt>Built with</dt><dd>Claude Code (skills and subagents), React, Vite, Spark UI</dd></div><div class="span2 sb-link"><dt>Links</dt><dd><a href="work/spark-job.html" target="_blank" rel="noopener">Job page prototype <span aria-hidden="true">↗</span></a></dd></div></dl>
@@ -126,7 +187,7 @@
   </article>
   <article class="article scroll draft cs" id="nds">
     <div class="article-inner">
-      <h1>Nulogy Design System: A&nbsp;<em>sustainable way</em> forward</h1>
+      <h1 class="tv"><span class="tv-name">NDS</span><span class="tv-sep">: </span><span class="tv-rest">Nulogy Design System, a&nbsp;<em>sustainable way</em> forward</span></h1>
       <p>Nulogy’s first design system, established in 2018. I helped define its foundations, components and APIs as part of the team behind it. In 2024, I returned to lead its next phase, reshaping its governance model to make product teams active contributors to the system’s evolution.</p>
       <figure class="cs-art"><img src="img/art-nds-component.svg" alt=""></figure>
       <dl class="facts"><div class="span2"><dt>Outcome</dt><dd>Product teams built UI faster, from 44 shared, accessible components instead of from scratch</dd></div><div><dt>Role</dt><dd><span class="frow"><span class="fy">2018–2021</span>Design system designer</span><span class="frow"><span class="fy">2024–2025</span>Design system lead</span></dd></div><div><dt>Team</dt><dd><span class="frow"><span class="fy">2018–2021</span>Me, a second design system designer and 1–2 developers</span><span class="frow"><span class="fy">2024–2025</span>Me and a design engineer</span></dd></div><div><dt>Built with</dt><dd>React, styled-components, Figma, Storybook, Chromatic</dd></div><div class="span2 sb-link"><dt>Links</dt><dd><a href="https://nulogy.design" target="_blank" rel="noopener">nulogy.design <span aria-hidden="true">↗</span></a> · <a href="https://github.com/nulogy/design-system" target="_blank" rel="noopener">GitHub (MIT) <span aria-hidden="true">↗</span></a> · <a href="#" role="button" data-panel="ex-pb">The playbook</a></dd></div></dl>
@@ -217,7 +278,7 @@
   </article>
   <article class="article scroll draft cs" id="knowledge-articles">
     <div class="article-inner">
-      <h1><em>AI-assisted</em> knowledge articles</h1>
+      <h1 class="tv"><span class="tv-name">Knowledge workflow</span><span class="tv-sep">: </span><span class="tv-rest"><em>AI-assisted</em> knowledge articles</span></h1>
       <p>When Nulogy’s technical writers were no longer available, writing help articles fell to my design team. I built a Claude Code workflow that gathers context from across the organization, drafts articles and sets them up in Zendesk. Designers spend their time reviewing the content, not hunting for information or writing from scratch.</p>
       <figure class="cs-art"><img src="img/art-knowledge-v2.svg" alt=""></figure>
       <dl class="facts"><div class="span2"><dt>Outcome</dt><dd>Article production went from several hours to under one</dd></div><div><dt>Role</dt><dd>Product Design Manager; designed and built the workflow</dd></div><div><dt>Team</dt><dd>Me + <svg class="team-logo" role="img" aria-label="Claude Code" viewBox="0 0 24 24"><path fill="#D97757" d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></svg></dd></div><div><dt>Timeline</dt><dd>December 2025–January 2026</dd></div><div><dt>Built with</dt><dd>Claude Code (skills and subagents), Zendesk</dd></div></dl>
@@ -245,7 +306,7 @@
   </article>
   <article class="article scroll cs" id="discovery-process">
     <div class="article-inner">
-      <h1><em>Discovery and design</em> process</h1>
+      <h1 class="tv"><span class="tv-name">Discovery and design</span><span class="tv-sep">: </span><span class="tv-rest">A shared process for finding <em>what’s worth building</em></span></h1>
       <p>In 2022, I co-created a standardized discovery and design process for Nulogy’s product teams with the Director of Product. I then led its rollout and adoption across the organization.</p>
       <figure class="cs-art"><img src="img/art-discovery-process.svg" alt=""></figure>
       <dl class="facts"><div class="span2"><dt>Outcome</dt><dd>A shared discovery and design process that helped teams identify what was worth building before committing development resources</dd></div><div><dt>Role</dt><dd>Co-created the framework with the Director of Product; led its rollout, templates and adoption</dd></div><div><dt>Team</dt><dd>Me + Director of Product, with product managers, designers and engineers across product teams</dd></div><div><dt>Timeline</dt><dd>Established in 2022</dd></div></dl>
@@ -296,7 +357,7 @@
 
   <article class="article scroll draft cs" id="design-team">
     <div class="article-inner">
-      <h1>Building the <em>design team</em></h1>
+      <h1 class="tv"><span class="tv-name">Design team</span><span class="tv-sep">: </span><span class="tv-rest">Building a team where <em>designers stay and grow</em></span></h1>
       <p>I approached building the design team the same way I approach designing a product: by understanding the people at the centre of it, identifying what was getting in their way, and finding ways to improve their experience. In this case, the people I was designing around were the designers themselves.</p>
       <figure class="cs-art"><img src="img/art-design-team.svg" alt=""></figure>
       <dl class="facts"><div class="span2"><dt>Outcome</dt><dd>Designer tenure grew from one or two years to more than five, while design initiatives secured 5% of development time</dd></div><div><dt>Role</dt><dd>Product Design Manager</dd></div><div><dt>Team</dt><dd>Up to four product designers and two design engineers</dd></div><div><dt>Timeline</dt><dd>2020–2025</dd></div></dl>
@@ -452,7 +513,7 @@
   <!-- Spark UI case study (draft 2) -->
   <article class="article scroll" id="spark-ui">
     <div class="article-inner">
-      <h1>Spark UI — a design system built for <em>people and AI</em></h1>
+      <h1 class="tv"><span class="tv-name">Spark UI</span><span class="tv-sep"> — </span><span class="tv-rest">a design system built for <em>people and AI</em></span></h1>
       <p><strong>I wanted to build more than a design system. I wanted to create a foundation for a different way of building software, where people and AI could work from the same design knowledge.</strong></p>
       <p>I led product design for Nulogy's new unified platform and designed and built Spark UI, its code-first design system. I defined its architecture and led its hands-on implementation, creating a flexible foundation that brings design decisions, components and patterns together. Built for both people and AI, Spark UI was a key part of my broader vision for AI-driven product development, spanning discovery, solutioning, design and implementation.</p>
       <figure class="cs-hero" aria-hidden="true">

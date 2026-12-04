@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design Sandbox: previous vs new copy</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 13px/1.4 "IBM Plex Sans", system-ui, sans-serif; background: #f2f2f2; }
+  header { height: 44px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #fff; border-bottom: 1px solid #ddd; }
+  header b { font-weight: 600; }
+  header label { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; height: calc(100% - 44px); }
+  .pane { display: flex; flex-direction: column; min-width: 0; }
+  .pane h2 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #666; }
+  .frame { position: relative; flex: 1; overflow: hidden; background: #fff; border: 1px solid #ddd; }
+  /* Each side renders the real desktop layout (1440px wide) and is scaled down to fit its half */
+  .frame iframe { position: absolute; top: 0; left: 0; width: 1440px; border: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <b>Design Sandbox</b><span>Left: previous copy · Right: new copy</span>
+  <label><input type="checkbox" id="sync" checked> Scroll together</label>
+</header>
+<main>
+  <div class="pane"><h2>Previous</h2><div class="frame"><iframe id="a" src="../v2-figma/#design-sandbox-v1"></iframe></div></div>
+  <div class="pane"><h2>New</h2><div class="frame"><iframe id="b" src="../v2-figma/#design-sandbox"></iframe></div></div>
+</main>
+<script>
+  var frames = [document.getElementById('a'), document.getElementById('b')];
+  function fit() {
+    frames.forEach(function (f) {
+      var box = f.parentNode, s = box.clientWidth / 1440;
+      f.style.transform = 'scale(' + s + ')';
+      f.style.height = (box.clientHeight / s) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // Scroll together: keep both articles at the same proportion of their length.
+  var lock = false;
+  function article(f) { var d = f.contentDocument; return d && d.querySelector('.article.on'); }
+  frames.forEach(function (f, i) {
+    function hook() {
+      var src = article(f); if (!src || src._synced) return;
+      src._synced = true;
+      src.addEventListener('scroll', function () {
+        if (lock || !document.getElementById('sync').checked) return;
+        var dst = article(frames[1 - i]); if (!dst) return;
+        var p = src.scrollTop / Math.max(1, src.scrollHeight - src.clientHeight);
+        lock = true;
+        dst.scrollTop = p * (dst.scrollHeight - dst.clientHeight);
+        requestAnimationFrame(function () { lock = false; });
+      }, { passive: true });
+    }
+    f.addEventListener('load', hook);
+    if (f.contentDocument && f.contentDocument.readyState === 'complete') hook();   // already loaded before this ran
+  });
+</script>
+</body>
+</html>

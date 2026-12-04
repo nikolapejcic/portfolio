@@ -1,6 +1,8 @@
 // v2 home: intro <-> article switching and image zoom, matching the Figma prototype.
 (function () {
   var body = document.body;
+  // Title style B is the default for now; ?tv=e or ?tv=f still previews the alternatives.
+  body.dataset.tv = new URLSearchParams(location.search).get('tv') || 'b';
   var articles = document.querySelectorAll('.article');
   var zoom = document.querySelector('.zoom');
   var zoomImg = zoom.querySelector('.stage img');
@@ -137,6 +139,23 @@
     article.addEventListener('scroll', function () { spy(article); }, { passive: true });
   });
 
+  // "Next case study" under the open case study's sections, in sidebar order (the last wraps to the first).
+  // Shown only in the focused sidebar; applyFocus makes it inert otherwise.
+  var csItems = [].filter.call(document.querySelectorAll('.sections a.item[href^="#"]'), function (a) {
+    var art = document.getElementById(a.getAttribute('href').slice(1));
+    return art && art._toc;
+  });
+  csItems.forEach(function (item, i) {
+    var nextItem = csItems[(i + 1) % csItems.length];
+    var next = document.createElement('div');   // only the title is the link; the label is plain text
+    next.className = 'toc-next';
+    next.innerHTML = '<span class="lbl">Next case study</span><a class="t"></a>';
+    next.querySelector('.t').href = nextItem.getAttribute('href');
+    next.querySelector('.t').textContent = nextItem.querySelector('span').textContent + ' →';
+    next.inert = true;
+    item.parentNode.appendChild(next);
+  });
+
   // Reading focus: while a case study is open, only it and its sections show in the sidebar.
   // "All work" expands the full menu in place. Folded entries are made inert so the keyboard skips them.
   var allWork = document.querySelector('.all-work');
@@ -155,6 +174,9 @@
       sec.querySelectorAll(':scope > ul > li').forEach(function (li) {
         li.inert = folded && !li.querySelector(':scope > a.item[aria-current]');
       });
+    });
+    document.querySelectorAll('.toc-next').forEach(function (n) {
+      n.inert = !(folded && n.parentNode.querySelector(':scope > a.item[aria-current]'));
     });
   }
   allWork.addEventListener('click', function () {

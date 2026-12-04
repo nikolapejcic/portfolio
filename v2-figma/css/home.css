@@ -76,6 +76,9 @@ span.item { color: var(--black); cursor: default; }   /* no page yet: not styled
 }
 a.item:hover { text-decoration: none; }
 a.item:hover span { text-decoration: underline; }
+a.item[aria-current="page"] { cursor: default; }              /* the open case study: no hover, it's where you are */
+a.item[aria-current="page"]:hover span { text-decoration: none; }
+.sections a.item[aria-current="page"] { color: var(--black); }   /* the open case study reads as a heading, collapsed or expanded */
 
 /* Sub-menu of the open case study's sections (built in home.js) */
 .toc-sub { display: grid; grid-template-rows: 0fr; opacity: 0;
@@ -116,6 +119,17 @@ body.reading.menu-open .sections .item:not([aria-current])::before { opacity: .3
 .toc-sub .sn { flex: none; font: 500 12px/20px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .04em; color: #b3b3b3; transition: color .2s var(--ease); }
 .toc-sub a[aria-current] .sn { color: var(--pink); }
 @media (max-width: 900px) { .toc-sub { display: none; } }
+/* "Next case study" under the open case study's sections: only in the focused sidebar */
+.toc-next { display: flex; flex-direction: column; gap: 2px; margin: 0 -8px; padding: 0 8px 0 27.5px; border-top: 0 solid #e8e8e8;   /* rule spans the same width as the one under the logo; text stays on the section indent */
+  max-height: 0; opacity: 0; overflow: hidden; pointer-events: none;
+  transition: max-height var(--open) var(--ease), opacity var(--open) var(--ease), margin var(--open) var(--ease), padding var(--open) var(--ease); }
+.toc-next .lbl { font: 500 11px/16px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #8c8c8c; }
+.toc-next .t { align-self: flex-start; font-size: 14px; line-height: 20px; color: var(--pink); text-decoration: none; }
+.toc-next .t:hover { text-decoration: underline; }
+@media (min-width: 901px) {
+  body.reading:not(.menu-open) li:has(> a.item[aria-current]) > .toc-next { max-height: 80px; opacity: 1; pointer-events: auto; margin-top: 16px; padding-top: 16px; padding-bottom: 16px; border-top-width: 1px; }
+}
+@media (max-width: 900px) { .toc-next { display: none; } }
 
 .contact { font-size: 16px; line-height: 32px; display: flex; flex-direction: column; padding: 32px 0 120px; }  /* pb 120 */
 
@@ -125,12 +139,21 @@ body.reading.menu-open .sections .item:not([aria-current])::before { opacity: .3
   left: var(--main-left);
   width: min(var(--main-w), calc(100vw - var(--main-left) - 48px));
 }
+/* Same motion as the home content: the outgoing view fades out fast and drops 8px, then the
+   incoming one fades in and rises 8px once the other is mostly gone. */
 .article {
   position: absolute; inset: 0;
-  opacity: 0; visibility: hidden;
-  transition: opacity var(--open) var(--ease), visibility 0s linear var(--open);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity calc(var(--open) * .5) var(--ease),
+              transform calc(var(--open) * .5) var(--ease),
+              visibility 0s linear calc(var(--open) * .5);
 }
-.article.on { opacity: 1; visibility: visible; transition: opacity var(--open) var(--ease), visibility 0s; }
+.article.on {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity var(--open) var(--ease) calc(var(--open) * .35),
+              transform var(--open) var(--ease) calc(var(--open) * .35),
+              visibility 0s linear 0s;
+}
 .article-inner { padding: 96px 0 152px; }                  /* title pt 96, content pb 152 */
 .article h1 { margin: 0; padding-bottom: 40px; font-size: 48px; line-height: 56px; font-weight: 300; }
 .article h1 em, .article .hl { font-style: normal; color: var(--pink); }
@@ -703,7 +726,7 @@ body.reading .fade-bottom { opacity: 1; }
   padding: 0; text-align: left; border: 0;
 }
 :is(#spark-ui, .article.cs) .stats.even > div b,
-:is(#spark-ui, .article.cs) .stats.even > div:first-child b { font-size: 44px; line-height: 44px; color: #5A5D62; }   /* title slate grey */
+:is(#spark-ui, .article.cs) .stats.even > div:first-child b { font-size: 44px; line-height: 44px; color: #5A5D62; white-space: nowrap; }   /* title slate grey */
 :is(#spark-ui, .article.cs) .stats.even > div span,
 :is(#spark-ui, .article.cs) .stats.even > div:first-child span { font: var(--label); line-height: 15px; letter-spacing: .06em; color: var(--t-g500); margin-top: 10px; }
 
@@ -1816,4 +1839,44 @@ body.reading .featured { transform: translateY(8px); }
     max-height: 0; opacity: 0; overflow: hidden; margin: 0; pointer-events: none;
   }
   body.reading:not(.menu-open) .section > ul { gap: 0; }
+}
+
+/* ---------- TEMPORARY title trials across the site: ?tv=b | e | f (remove once a direction is chosen) ---------- */
+/* B: product name as the hero, the idea as a calm subtitle (only titles that have a name) */
+body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-name { display: block; font-size: 112px; line-height: 1.02; font-weight: 800; }
+body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-sep { display: none; }
+body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) .tv-rest { display: block; margin-top: 4px; font: 300 30px/40px "IBM Plex Sans", sans-serif; letter-spacing: 0; color: #444; text-wrap: balance; }
+body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) .tv-rest em { font-weight: 400; }
+body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-rest::first-letter { text-transform: uppercase; }
+/* Centre the name's first line (baseline to cap top) on the sidebar divider under the logo */
+@media (min-width: 901px) { body[data-tv="b"] :is(#spark-ui, .article.cs) h1.tv:has(.tv-name) { margin-top: -26.8px; } }
+/* More room between the tagline and the start of the article */
+body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) { padding-bottom: 80px; }
+@media (max-width: 900px) { body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) { padding-bottom: 56px; } }
+
+/* E: weight contrast in one typeface, no colour, no punctuation */
+body[data-tv="e"] :is(#spark-ui, .article) h1.tv,
+body[data-tv="e"] .featured .home-intro .lead-p { font-weight: 300; }
+body[data-tv="e"] :is(#spark-ui, .article) h1.tv .tv-sep { display: none; }
+body[data-tv="e"] :is(#spark-ui, .article) h1.tv .tv-name { margin-right: .22em; }
+body[data-tv="e"] :is(#spark-ui, .article) h1.tv .tv-name,
+body[data-tv="e"] :is(#spark-ui, .article) h1.tv em,
+body[data-tv="e"] .featured .home-intro .lead-p em { font-weight: 800; color: #1b1f26; }
+
+/* F: editorial — small pink name on a hairline, serif headline with a pink italic accent */
+body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-name {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+  font: 700 24px/1 "Big Shoulders Display", sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--pink);
+}
+body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-name::after { content: ""; flex: 1; height: 1px; background: #e6e6e6; }
+body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-sep { display: none; }
+body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-rest,
+body[data-tv="f"] .featured .home-intro .lead-p { display: block; font: 400 72px/1.04 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; color: #1b1f26; text-wrap: balance; }
+body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-rest::first-letter { text-transform: uppercase; }
+body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-rest em,
+body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: var(--pink); }
+@media (max-width: 900px) {
+  body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-name { font-size: 64px; }
+  body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) .tv-rest { font-size: 22px; line-height: 30px; }
+  body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-rest, body[data-tv="f"] .featured .home-intro .lead-p { font-size: 46px; }
 }

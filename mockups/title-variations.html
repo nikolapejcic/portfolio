@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study title variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Big+Shoulders+Display:wght@300;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { --pink: #ff29a9; --slate: #5A5D62; --ink: #111; --g500: #808080; --line: #ececec; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px; background: #f6f6f6; font: 400 16px/24px "IBM Plex Sans", sans-serif; color: var(--ink); }
+  h1.page { font: 600 20px/28px "IBM Plex Sans", sans-serif; margin: 0 0 4px; }
+  p.intro { margin: 0 0 32px; color: #555; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 32px 36px 28px; display: flex; flex-direction: column; }
+  .tag { font: 500 11px/16px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); margin-bottom: 20px; }
+  .stage { flex: 1; min-height: 260px; display: flex; flex-direction: column; justify-content: center; }
+  .note { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 21px; color: #555; }
+  .note b { color: var(--ink); font-weight: 600; }
+  h2 { margin: 0; text-wrap: balance; }
+  em.pk { font-style: normal; color: var(--pink); }
+
+  /* A: current */
+  .a h2 { font: 700 64px/1 "Big Shoulders Display", sans-serif; color: var(--slate); letter-spacing: .005em; }
+
+  /* B: name + subtitle */
+  .b .name { font: 800 88px/.9 "Big Shoulders Display", sans-serif; color: var(--slate); letter-spacing: .005em; }
+  .b .sub { margin-top: 14px; font: 300 26px/34px "IBM Plex Sans", sans-serif; color: #444; text-wrap: balance; }
+  .b .sub em { font-style: normal; color: var(--pink); font-weight: 400; }
+
+  /* C: eyebrow carries the name, title carries the idea */
+  .c .eyebrow { font: 500 12px/16px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--g500); margin-bottom: 16px; }
+  .c .eyebrow b { color: var(--pink); font-weight: 500; }
+  .c h2 { font: 700 62px/1 "Big Shoulders Display", sans-serif; color: var(--slate); }
+
+  /* D: serif italic accent instead of colour */
+  .d h2 { font: 700 62px/1 "Big Shoulders Display", sans-serif; color: var(--slate); }
+  .d h2 .serif { font: italic 400 66px/1 "Instrument Serif", serif; color: var(--ink); letter-spacing: -.01em; }
+
+  /* E: weight contrast */
+  .e h2 { font: 300 62px/1 "Big Shoulders Display", sans-serif; color: var(--slate); }
+  .e h2 b { font-weight: 800; color: var(--ink); }
+
+  /* F: editorial, name small and set apart by a rule */
+  .f .row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .f .name { font: 700 22px/1 "Big Shoulders Display", sans-serif; color: var(--pink); letter-spacing: .02em; text-transform: uppercase; }
+  .f .rule { flex: 1; height: 1px; background: var(--line); }
+  .f .yr { font: 500 12px/16px "IBM Plex Mono", monospace; color: var(--g500); letter-spacing: .06em; }
+  .f h2 { font: 400 46px/1.08 "Instrument Serif", serif; color: var(--ink); letter-spacing: -.01em; }
+  .f h2 em { color: var(--pink); }
+</style>
+</head>
+<body>
+  <h1 class="page">Case study title: six directions</h1>
+  <p class="intro">All use the Spark UI title and the site's own fonts and pink. A is what's live now. The others change one idea at a time, so they're easy to compare.</p>
+
+  <div class="grid">
+    <section class="card a">
+      <div class="tag">A · Current</div>
+      <div class="stage"><h2>Spark UI — a design system built for <em class="pk">people and AI</em></h2></div>
+      <p class="note"><b>As live.</b> Strong and on-brand. The em dash is the only weak spot: it can read as an AI-writing tell, and it makes the line long.</p>
+    </section>
+
+    <section class="card b">
+      <div class="tag">B · Name, then subtitle</div>
+      <div class="stage">
+        <h2 class="name">Spark UI</h2>
+        <p class="sub">A design system built for <em>people and AI</em></p>
+      </div>
+      <p class="note"><b>Clearest hierarchy.</b> The product name becomes the hero and the idea becomes a calm subtitle. No dash needed. Very readable when skimming.</p>
+    </section>
+
+    <section class="card c">
+      <div class="tag">C · Name moves to the eyebrow</div>
+      <div class="stage">
+        <div class="eyebrow"><b>Spark UI</b> · Design system · 2026</div>
+        <h2>A design system built for <em class="pk">people and AI</em></h2>
+      </div>
+      <p class="note"><b>Leads with the idea.</b> Matches your numbered section labels further down the page. Best if the sidebar already makes the product name obvious, which it does.</p>
+    </section>
+
+    <section class="card d">
+      <div class="tag">D · Serif italic accent</div>
+      <div class="stage"><h2>Spark UI: a design system built for <span class="serif">people and AI</span></h2></div>
+      <p class="note"><b>Most distinctive.</b> Swaps the pink for an editorial serif italic, so the emphasis comes from type, not colour. Very current, but adds a third typeface.</p>
+    </section>
+
+    <section class="card e">
+      <div class="tag">E · Weight contrast</div>
+      <div class="stage"><h2><b>Spark UI</b> a design system built for <b>people and AI</b></h2></div>
+      <p class="note"><b>Quietest change.</b> Light and heavy weights of the same font do the work, with no colour and no punctuation. Calm, though less brand-forward than the pink.</p>
+    </section>
+
+    <section class="card f">
+      <div class="tag">F · Editorial</div>
+      <div class="stage">
+        <div class="row"><span class="name">Spark UI</span><span class="rule"></span><span class="yr">2026</span></div>
+        <h2>A design system built for <em>people and AI</em></h2>
+      </div>
+      <p class="note"><b>Magazine feel.</b> A small product name with a hairline rule, then a serif headline. The biggest departure from the current site, and it would mean restyling every case study title.</p>
+    </section>
+  </div>
+</body>
+</html>
