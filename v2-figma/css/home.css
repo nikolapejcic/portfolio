@@ -726,6 +726,17 @@ body.reading .fade-bottom { opacity: 1; }
 /* Four metrics: spread across the full row on wide screens, a 2×2 grid below that (never 3 + 1) */
 :is(#spark-ui, .article.cs) .stats.even:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1200px) { :is(#spark-ui, .article.cs) .stats.even:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); } }
+/* Five metrics: one even row on wide screens (falls back to 3 + 2 below 1200px) */
+:is(#spark-ui, .article.cs) .stats.even:has(> div:nth-child(5):last-child) { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1200px) { :is(#spark-ui, .article.cs) .stats.even:has(> div:nth-child(5):last-child) { grid-template-columns: repeat(3, 1fr); } }
+/* .stats.even.lead: the first metric is the headline, large and pink; the rest stay even beside it */
+:is(#spark-ui, .article.cs) .stats.even.lead { grid-template-columns: 1.5fr repeat(4, 1fr); }
+:is(#spark-ui, .article.cs) .stats.even.lead > div, :is(#spark-ui, .article.cs) .stats.even.lead > div:first-child { align-self: end; }   /* labels share one bottom line */
+:is(#spark-ui, .article.cs) .stats.even.lead > div:first-child b { font-size: 96px; line-height: 88px; color: var(--pink); }
+@media (max-width: 1200px) {
+  :is(#spark-ui, .article.cs) .stats.even.lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(#spark-ui, .article.cs) .stats.even.lead > div:first-child { grid-column: 1 / -1; }
+}
 /* Three metrics: one even row on wide screens; below that two, with the third on its own row */
 :is(#spark-ui, .article.cs) .stats.even:has(> div:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1200px) {
@@ -1456,6 +1467,11 @@ body.reading .featured { transform: translateY(8px); }
 #knowledge-articles .sw-legend .pt { color: #3f3f46; } #knowledge-articles .sw-legend .pt::before { background: #ececee; border: 1px solid #d4d4d8; }
 #knowledge-articles .sw-legend .ds { color: #b0006f; } #knowledge-articles .sw-legend .ds::before { background: #ffe8f5; border: 1px solid #ffb3dd; }
 #knowledge-articles .diagram-fig .caption, #design-sandbox .diagram-fig .caption { display: flex; justify-content: space-between; gap: 24px; }
+/* Legend and caption share one row under the diagram: caption left, legend right */
+#knowledge-articles .diagram-fig:has(.kf-legend) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline; }
+#knowledge-articles .diagram-fig:has(.kf-legend) > .kflow { grid-column: 1 / -1; }
+#knowledge-articles .diagram-fig:has(.kf-legend) > .caption { grid-row: 2; grid-column: 1; }
+#knowledge-articles .diagram-fig:has(.kf-legend) > .kf-legend { grid-row: 2; grid-column: 2; margin-top: 0; }
 @media (max-width: 720px) {
   #knowledge-articles .kflow { grid-template-columns: 1fr; padding: 16px; }
   #knowledge-articles .kf-src { flex-direction: row; flex-wrap: wrap; }
