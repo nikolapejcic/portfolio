@@ -866,6 +866,12 @@
 </div></template>
 </div>
 <script>
+// Hand focus back to an overlay's trigger without the focus ring (the ring returns once focus moves on).
+function quietFocus(el) {
+  el.classList.add('quiet-focus');
+  el.addEventListener('blur', function () { el.classList.remove('quiet-focus'); }, { once: true });
+  el.focus({ preventScroll: true, focusVisible: false });
+}
 (function () {
   var dz = document.querySelector('.doczoom'), last = null;
   function open(card) {
@@ -875,7 +881,7 @@
     dz.querySelector('.dz-cap').innerHTML = document.getElementById(id).innerHTML + '<p class="dz-note">Recreated for this portfolio; the real documentation is private.</p>';
     dz.classList.add('on'); dz.querySelector('.back').focus();
   }
-  function close() { dz.classList.remove('on'); if (last) last.focus({ preventScroll: true }); }
+  function close() { dz.classList.remove('on'); if (last) quietFocus(last); }
   document.querySelectorAll('#spark-ui [data-panel], #nds [data-panel], #design-team [data-panel]').forEach(function (c) {
     c.addEventListener('click', function (e) { e.preventDefault(); open(c); });
     c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });

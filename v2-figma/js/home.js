@@ -205,7 +205,7 @@
   }
   function closeZoom() {
     zoom.classList.remove('on');
-    if (lastThumb) lastThumb.focus({ preventScroll: true });
+    if (lastThumb) quietFocus(lastThumb);
   }
   document.querySelectorAll('[data-zoom]').forEach(function (btn) {
     btn.addEventListener('click', function () { openZoom(btn); });
