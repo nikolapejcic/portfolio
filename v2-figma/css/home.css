@@ -388,17 +388,20 @@ body.reading.menu-open .sections .item:not([aria-current])::before { opacity: .3
 }
 
 /* ---------- Intro illustration (Group 4: 593.75 x 438 at main x 443, y 450) ---------- */
+/* Scales with the window width: exactly 593.749 x 437.998 at 1680px wide (35.3422vw), 445px wide at least, 830px at most.
+   Shapes are placed in % of the box, so the whole group scales together. */
 .hero {
+  --hw: clamp(445px, 35.3422vw, 830px);
   position: fixed; z-index: 0; pointer-events: none;
-  left: max(var(--main-left), calc(100vw - 617px));     /* 1680: 620 + 443 = 1063 */
-  top: min(50%, calc(100% - 450px));
-  width: 593.749px; height: 437.998px;
+  left: max(var(--main-left), calc(100vw - var(--hw) * 1.03916));   /* 1680: 620 + 443 = 1063 */
+  top: min(50%, calc(100% - var(--hw) * .757896));
+  width: var(--hw); aspect-ratio: 593.749 / 437.998;
   transition: opacity var(--open) var(--ease);
 }
 .hero > div { position: absolute; }
-.hero .g1 { left: 0; top: 49px; width: 177.742px; height: 207.037px; }
-.hero .g2 { left: 113px; top: 64px; width: 74.242px; height: 384.847px; }
-.hero .g3 { left: 480px; top: 226.62px; width: 74.242px; height: 85.7275px; }
+.hero .g1 { left: 0;        top: 11.1873%; width: 29.9356%; height: 47.2689%; }   /* 0, 49, 177.742 x 207.037 */
+.hero .g2 { left: 24.4211%; top: 14.6119%; width: 12.5040%; height: 87.8649%; }   /* 145, 64, 74.242 x 384.847 */
+.hero .g3 { left: 80.8422%; top: 51.7400%; width: 12.5040%; height: 19.5726%; }   /* 480, 226.62, 74.242 x 85.7275 */
 .hero .name {                                             /* box 567.749 x 340.998, centred at (309.87, 267.5) */
   left: calc(309.87px - 283.874px); top: calc(267.5px - 170.499px);
   width: 567.749px; height: 340.998px;
@@ -432,9 +435,6 @@ body.reading .fade-bottom { opacity: 1; }
 .zoom.fill .stage img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 67%; }
 
 /* ---------- Smaller screens ---------- */
-@media (max-width: 1240px) {
-  .hero { transform: scale(.75); transform-origin: top left; }
-}
 @media (max-width: 1100px) {
   :root { --main-left: 576px; }
   .hero { display: none; }
@@ -936,6 +936,12 @@ body.reading .featured { opacity: 0; visibility: hidden; }
 /* Cards let the background art show through */
 .featured .rel { background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .featured .rel.cta { background: rgba(255,246,251,.78); }
+/* Intro text gets the same see-through white as the cards, on a padded layer behind it so nothing shifts */
+.featured .home-intro { position: relative; isolation: isolate; }
+.featured .home-intro::before {
+  content: ""; position: absolute; inset: -20px -24px; z-index: -1; border-radius: 6px;
+  background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
 
 /* Sidebar footer: name and tagline above the icons */
 .contact .me { display: flex; flex-direction: column; margin-bottom: 12px; }
@@ -1912,3 +1918,19 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 
 /* Focus handed back to a trigger after an overlay closes: keep focus there, but no ring (see quietFocus) */
 .quiet-focus:focus, .quiet-focus:focus-visible { outline: none; }
+
+/* ---------- NDS: new component process (inline diagram + overlay) ---------- */
+:is(#nds, .docpage.pb) .cflow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start;
+  background: #fafafa; padding: 24px; border-radius: 10px; }   /* same panel as the decision flow and swimlane below */
+:is(#nds, .docpage.pb) .cf-col { background: #ececee; border-radius: 8px; padding: 16px; }
+:is(#nds, .docpage.pb) .cf-head { margin: 0 0 12px !important; padding: 0 !important; font: 600 16px/22px "IBM Plex Sans", sans-serif; color: #1b1f26; }
+:is(#nds, .docpage.pb) .cf-head span { display: block; font: 500 12px/16px "IBM Plex Mono", monospace; color: var(--pink); margin-bottom: 2px; }
+:is(#nds, .docpage.pb) .cf-col ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+:is(#nds, .docpage.pb) .cf-col li { background: #fff; border: 0; border-radius: 6px; padding: 10px 12px; font: 400 14px/20px "IBM Plex Sans", sans-serif; color: #333; }
+@media (max-width: 1100px) { :is(#nds, .docpage.pb) .cflow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px)  { :is(#nds, .docpage.pb) .cflow { grid-template-columns: 1fr; } }
+.docpage.pb.cp .cflow { margin: 24px 0 8px; }
+.docpage.pb .cp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; align-items: start; }
+.docpage.pb .cp-who { margin: 0 0 4px !important; }
+.docpage.pb .cp-step .dp-rules { margin: 0 0 10px; }
+@media (max-width: 900px) { .docpage.pb .cp-grid { grid-template-columns: 1fr; } }

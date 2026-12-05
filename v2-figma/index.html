@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@300;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/home.css?v=20261204">
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8d714efac5474192a0075c2e20bc6090"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -204,6 +204,11 @@
       <p>Accessibility was a core consideration throughout. We designed NDS to meet WCAG 2.1 AA standards, making accessibility part of the shared foundation rather than something each product team had to address independently.</p>
       <h3 class="sub">Building the system</h3>
       <p>We built a React component library, supported by documentation and published source code. NDS was designed primarily for React products, but we also provided a lightweight CSS package with a more limited set of shared styles and elements. This gave products that hadn’t yet migrated to React a way to start adopting the system while working towards that transition.</p>
+      <figure class="diagram-fig">
+        <div class="cflow" role="img" aria-label="How a new NDS component was made, in four stages. Research: existing product audit, future product requirements, competitive analysis, best practices. Design: ideation, review with designers, design spec, API draft, visual design. Implementation: React component. Documentation: Nulogy.design update, component tracker update."><div class="cf-col"><p class="cf-head"><span>01</span>Research</p><ol><li>Existing product audit</li><li>Future product requirements</li><li>Competitive analysis</li><li>Best practices</li></ol></div><div class="cf-col"><p class="cf-head"><span>02</span>Design</p><ol><li>Ideation</li><li>Review with designers</li><li>Design spec</li><li>API draft</li><li>Visual design</li></ol></div><div class="cf-col"><p class="cf-head"><span>03</span>Implementation</p><ol><li>React component</li></ol></div><div class="cf-col"><p class="cf-head"><span>04</span>Documentation</p><ol><li>Nulogy.design update</li><li>Component tracker update</li></ol></div></div>
+        <figcaption class="caption"><span>The process for designing and building a new component, from research to release.</span><span><a href="#" role="button" data-panel="ex-cp">See details</a></span></figcaption>
+      </figure>
+      <div id="ex-cp" hidden><span class="tag">Design Ops</span><b>Designing and building a new component</b><p>A shared process for the design system team, so every new component went through the same steps: research, design, implementation and documentation.</p><p>Each step has a goal, an owner and a deliverable, so designers and developers knew who did what and what was expected at every stage.</p></div>
       <h3 class="sub">Supporting adoption</h3>
       <p>Adoption involved more than publishing the library and documentation. We worked with product teams to educate designers and developers on how to use NDS and supported them as they started integrating it into their products.</p>
       <p>We also identified design system advocates within product teams who could help promote adoption and support their colleagues. In some cases, we embedded one of our own developers in a team for a period of time. By monitoring component usage across products, we could understand how adoption was progressing and adjust our level of involvement based on the support each team needed.</p>
@@ -864,6 +869,37 @@
     <div class="pb-links"><span>Progress of work requests<i aria-hidden="true">→</i></span><span>Progress of current milestones<i aria-hidden="true">→</i></span></div>
   </div>
 </div></template>
+  <template id="doc-ex-cp"><div class="docpage pb cp">
+  <div class="dp-main">
+    <p class="dp-crumb">NDS / Design Ops</p>
+    <h3>Design and develop a new component</h3>
+    <p class="dp-lead">The steps we go through when designing and building a new component.</p>
+    <div class="cflow" role="img" aria-label="How a new NDS component was made, in four stages. Research: existing product audit, future product requirements, competitive analysis, best practices. Design: ideation, review with designers, design spec, API draft, visual design. Implementation: React component. Documentation: Nulogy.design update, component tracker update."><div class="cf-col"><p class="cf-head"><span>01</span>Research</p><ol><li>Existing product audit</li><li>Future product requirements</li><li>Competitive analysis</li><li>Best practices</li></ol></div><div class="cf-col"><p class="cf-head"><span>02</span>Design</p><ol><li>Ideation</li><li>Review with designers</li><li>Design spec</li><li>API draft</li><li>Visual design</li></ol></div><div class="cf-col"><p class="cf-head"><span>03</span>Implementation</p><ol><li>React component</li></ol></div><div class="cf-col"><p class="cf-head"><span>04</span>Documentation</p><ol><li>Nulogy.design update</li><li>Component tracker update</li></ol></div></div>
+    <h4>Research</h4>
+    <p class="dp-lead">Gather the background needed before design starts.</p>
+    <div class="cp-grid"><section class="pb-card cp-step"><header><span class="pb-num">01</span><h5>Existing product audit</h5></header>
+      <div class="pb-block"><p>Understand the patterns already used across our products, by exploring them and asking the designers who know them best.</p><p class="pb-res cp-who"><span>Who</span>Design system designer · Product designers</p><p class="pb-res"><span>Deliverable</span>Audit document, such as a table audit of one product</p></div></section><section class="pb-card cp-step"><header><span class="pb-num">02</span><h5>Future product requirements</h5></header>
+      <div class="pb-block"><p>Understand what upcoming products will need, through product design meetings or ad hoc conversations.</p><p class="pb-res cp-who"><span>Who</span>Design system designer · Product designers</p><p class="pb-res"><span>Deliverable</span>Requirements document</p></div></section><section class="pb-card cp-step"><header><span class="pb-num">03</span><h5>Competitive analysis</h5></header>
+      <div class="pb-block"><p>Find good patterns by studying other design systems and products.</p><p class="pb-res cp-who"><span>Who</span>Design system designer</p><p class="pb-res"><span>Deliverable</span>Analysis document, such as patterns for editing entries in tables</p></div></section><section class="pb-card cp-step"><header><span class="pb-num">04</span><h5>Best practices</h5></header>
+      <div class="pb-block"><p>Collect well-researched sources on usability and accessibility: studies, case studies, WCAG guidance and platform documentation.</p><p class="pb-res cp-who"><span>Who</span>Design system designer</p><p class="pb-res"><span>Deliverable</span>Research summary, such as form accessibility</p></div></section></div>
+    <h4>Design</h4>
+    <p class="dp-lead">Explore options, gather feedback and propose a solution.</p>
+    <div class="cp-grid"><section class="pb-card cp-step"><header><span class="pb-num">05</span><h5>Ideation</h5></header>
+      <div class="pb-block"><p>Explore possibilities with wireframes and prototypes, from napkin sketches to clickable flows.</p><p class="pb-res cp-who"><span>Who</span>Design system designer</p><p class="pb-res"><span>Deliverable</span>Wireframes and prototypes</p></div></section><section class="pb-card cp-step"><header><span class="pb-num">06</span><h5>Review with designers</h5></header>
+      <div class="pb-block"><p>Get feedback and agree on a direction that works for product designers and their products. Repeated as needed, in design meetings, the critique channel or ad hoc.</p><p class="pb-res cp-who"><span>Who</span>Design system designer · Product designers</p><p class="pb-res"><span>Deliverable</span>Meeting notes</p></div></section><section class="pb-card cp-step"><header><span class="pb-num">07</span><h5>Design spec</h5></header>
+      <div class="pb-block"><p>Describe how the static design becomes an interactive component.</p><p class="pb-res cp-who"><span>Who</span>Design system designer</p><ul class="dp-rules"><li>Anatomy</li><li>States</li><li>Interactions</li><li>Variations by screen size and context</li><li>Accessibility</li></ul><p class="pb-res"><span>Deliverable</span>Spec with annotated wireframes</p></div></section><section class="pb-card cp-step"><header><span class="pb-num">08</span><h5>API draft</h5></header>
+      <div class="pb-block"><p>Build a shared understanding of the component’s structure. Designers and developers pair on it, a developer owns it, and the draft can change during implementation.</p><p class="pb-res cp-who"><span>Who</span>Design system designer · Design system developer</p><p class="pb-res"><span>Deliverable</span>Implementation ticket</p></div></section><section class="pb-card cp-step"><header><span class="pb-num">09</span><h5>Visual design</h5></header>
+      <div class="pb-block"><p>Apply the visual style and provide a UI kit component designers can use in their own work.</p><p class="pb-res cp-who"><span>Who</span>Design system designer</p><p class="pb-res"><span>Deliverable</span>High-fidelity mocks with spacing annotations</p></div></section></div>
+    <h4>Implementation</h4>
+    <p class="dp-lead">Build the component product teams will use.</p>
+    <div class="cp-grid"><section class="pb-card cp-step"><header><span class="pb-num">10</span><h5>React component</h5></header>
+      <div class="pb-block"><p>Build the component following the developer guide and component guidelines.</p><p class="pb-res cp-who"><span>Who</span>Design system developer</p><p class="pb-res"><span>Deliverable</span>React component, Storybook stories and behaviour tests</p></div></section></div>
+    <h4>Documentation</h4>
+    <p class="dp-lead">Announce the component and explain how to use it.</p>
+    <div class="cp-grid"><section class="pb-card cp-step"><header><span class="pb-num">11</span><h5>Nulogy.design update</h5></header>
+      <div class="pb-block"><p>Write usage guidance for designers and developers from the documentation template, with code samples.</p><p class="pb-res cp-who"><span>Who</span>Design system designer · Design system developer</p><p class="pb-res"><span>Deliverable</span>Documentation site article</p></div></section><section class="pb-card cp-step"><header><span class="pb-num">12</span><h5>Component tracker update</h5></header>
+      <div class="pb-block"><p>Keep stakeholders informed by moving the request from Needs review to In progress, then to Released, on the public NDS requests board.</p><p class="pb-res cp-who"><span>Who</span>Design system designer</p><p class="pb-res"><span>Deliverable</span>Updated request status</p></div></section></div>
+  </div></div></template>
 </div>
 <script>
 // Hand focus back to an overlay's trigger without the focus ring (the ring returns once focus moves on).
