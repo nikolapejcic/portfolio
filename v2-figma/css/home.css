@@ -1898,6 +1898,12 @@ body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-rest::first-letter { text-t
 /* More room between the tagline and the start of the article */
 body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) { padding-bottom: 80px; }
 @media (max-width: 900px) { body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) { padding-bottom: 56px; } }
+/* Spark UI only: tagline beside the name, sharing its baseline */
+@media (min-width: 901px) {
+  body[data-tv="b"] #spark-ui h1.tv:has(.tv-name) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 24px; }
+  body[data-tv="b"] #spark-ui h1.tv:has(.tv-name) .tv-name { flex: none; }
+  body[data-tv="b"] #spark-ui h1.tv:has(.tv-name) .tv-rest { flex: 1 1 260px; margin-top: 0; }
+}
 
 /* E: weight contrast in one typeface, no colour, no punctuation */
 body[data-tv="e"] :is(#spark-ui, .article) h1.tv,
