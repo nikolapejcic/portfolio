@@ -4,7 +4,9 @@
 //   SITE_PASS_2     optional second password
 //   SESSION_SECRET  signs the session cookie (falls back to SITE_PASS if missing)
 // SITE_USER (wrangler.jsonc) is only kept so older cookies and Basic Auth logins still work.
-// Visitors without a valid session get a branded, password-only login page. The
+// Signed-out visitors to the home page get a public preview of its intro, with the sign-in
+// card sliding over it once they click into the site (see teaserPage). Any other page gets a branded,
+// password-only login page. The
 // "Request access" form opens the visitor's own email app, addressed to Nikola.
 
 const COOKIE = "pf_session";
@@ -86,6 +88,104 @@ function safeNext(next) {
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+const LOGO = `<svg class="logo" viewBox="0 0 118.5 56.875" role="img" aria-label="Nikola Pejcic"><path d="M51.5 0V56.875H37.8281L17.7109 21.4844V56.875H4V0H17.7109L37.8281 35.3906V0H51.5Z" fill="#1B1F26" fill-opacity="0.72"/><rect x="59.5" y="43.875" width="13" height="13" fill="#FF29A9"/><rect x="80.5" y="43.875" width="13" height="13" fill="#FF29A9" fill-opacity="0.5"/><rect x="101.5" y="43.875" width="13" height="13" fill="#FF29A9" fill-opacity="0.2"/></svg>`;
+const FONTS = `<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">`;
+
+// Sign-in, request-access and sent cards. Styles are scoped to .lg so they can sit on top of the
+// real home page (the public preview) without clashing with its own styles.
+const LOGIN_CSS = `
+  .lg { --ink: #1b1f26; --pink: #ff29a9; --grey: #808080; width: 100%; max-width: 420px;
+        font: 400 16px/24px "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); text-align: left; }
+  .lg * { box-sizing: border-box; }
+  .lg .logo { display: block; width: 56px; height: auto; margin: 0 0 28px; }
+  .lg .card { background: #fff; border: 1px solid #ececee; border-radius: 10px; padding: 32px; }
+  .lg .tag { font: 500 12px/16px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--pink); margin: 0 0 8px; }
+  .lg h1 { font: 600 26px/34px "IBM Plex Sans", sans-serif; margin: 0 0 8px; color: var(--ink); }
+  .lg .lead { color: #555; margin: 0 0 24px; font-size: 16px; line-height: 24px; }
+  .lg label { display: block; font: 500 14px/20px "IBM Plex Sans", sans-serif; margin: 0 0 6px; }
+  .lg .opt { color: var(--grey); font-weight: 400; }
+  .lg input, .lg textarea { width: 100%; font: inherit; color: var(--ink); padding: 10px 12px; border: 1px solid #d4d4d8;
+         border-radius: 6px; background: #fff; margin: 0 0 18px; }
+  .lg textarea { min-height: 112px; resize: vertical; }
+  .lg input:focus, .lg textarea:focus { outline: 2px solid rgba(255,41,169,.35); outline-offset: 1px; border-color: var(--pink); }
+  .lg button.primary { width: 100%; font: 600 16px/24px "IBM Plex Sans", sans-serif; color: #fff; background: var(--ink);
+         border: 0; border-radius: 6px; padding: 11px 16px; cursor: pointer; }
+  .lg button.primary:hover { background: #000; }
+  .lg .switch { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid #f0f0f2; font-size: 15px; color: #555; }
+  .lg .switch.split { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .lg .link { color: var(--pink); text-decoration: none; border-bottom: 1px solid rgba(255,41,169,.35); cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; padding: 0; font: inherit; }
+  .lg .back { display: inline-block; margin: 20px 0 0; font-size: 15px; }
+  .lg .error { font-size: 14px; line-height: 20px; color: #bb3f31; background: #fcedec; border-radius: 6px; padding: 8px 12px; margin: 0 0 18px; }
+  .lg .done-mark { width: 40px; height: 40px; border-radius: 50%; background: #edf7ef; display: grid; place-items: center; margin: 0 0 16px; }
+  .lg .small { font-size: 14px; line-height: 20px; color: var(--grey); margin: 0; }
+  .lg .small a { color: var(--grey); }
+  .lg .foot { font-size: 13px; color: var(--grey); margin: 24px 0 0; text-align: center; }
+  .lg .foot a { color: var(--grey); }
+  .lg [hidden] { display: none !important; }
+`;
+
+function loginCards({ next = "/", error = "", autofocus = true, goBack = false, lead = "This portfolio is shared by invitation. Enter the password you were given." } = {}) {
+  return `
+  <section class="card" id="lg-signin">
+    ${LOGO}
+    <h1>Welcome</h1>
+    <p class="lead">${lead}</p>
+    ${error === "wrong" ? `<p class="error" role="alert">That password didn’t work. Check the email or resume I sent you, or request access below.</p>` : ""}
+    ${error === "limit" ? `<p class="error" role="alert">Too many attempts. Please wait a minute and try again.</p>` : ""}
+    <form method="post" action="/__login">
+      <input type="hidden" name="next" value="${esc(next)}">
+      <input type="hidden" name="username" value="guest" autocomplete="username">
+      <label for="lg-p">Password</label>
+      <input id="lg-p" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required${autofocus ? " autofocus" : ""}>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    ${goBack
+      ? `<p class="switch split"><button class="link" type="button" data-lg-show="lg-request">Request access</button><button class="link gate-back" type="button">Go back</button></p>`
+      : `<p class="switch">Don’t have the password? <button class="link" type="button" data-lg-show="lg-request">Request access</button></p>`}
+  </section>
+
+  <section class="card" id="lg-request" hidden>
+    ${LOGO}
+    <h1>Get the password</h1>
+    <p class="lead">Leave your email and a short note, and I’ll send you the password.</p>
+    <form id="lg-reqForm">
+      <label for="lg-e">Work email</label>
+      <input id="lg-e" type="email" autocomplete="email" placeholder="you@company.com" required>
+      <label for="lg-m">Message <span class="opt">(optional)</span></label>
+      <textarea id="lg-m" placeholder="Who you are and the role you’re hiring for"></textarea>
+      <button class="primary" type="submit">Send request</button>
+    </form>
+    <button class="link back" type="button" data-lg-show="lg-signin">← Back</button>
+  </section>
+
+  <section class="card" id="lg-sent" hidden>
+    ${LOGO}
+    <div class="done-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#418b4e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1>Almost there</h1>
+    <p class="lead">Your email app should open with the request. Send it, and I’ll email the password to <b id="lg-sentTo"></b>.</p>
+    <p class="small">Nothing opened? Email me at <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
+    <button class="link back" type="button" data-lg-show="lg-signin">← Back</button>
+  </section>
+
+  <p class="foot">Nikola Pejcic · Design leader · <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>`;
+}
+
+const LOGIN_JS = `
+(function () {
+  function show(id) { ["lg-signin", "lg-request", "lg-sent"].forEach(function (s) { document.getElementById(s).hidden = s !== id; }); }
+  document.querySelectorAll("[data-lg-show]").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.lgShow); }); });
+  document.getElementById("lg-reqForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = document.getElementById("lg-e").value.trim();
+    var msg = document.getElementById("lg-m").value.trim();
+    var body = "Hi Nikola,\\n\\nI'd like access to your portfolio.\\n\\nEmail: " + email + (msg ? "\\n\\n" + msg : "") + "\\n";
+    document.getElementById("lg-sentTo").textContent = email;
+    show("lg-sent");
+    window.location.href = "mailto:${CONTACT}?subject=" + encodeURIComponent("Portfolio access request") + "&body=" + encodeURIComponent(body);
+  });
+})();
+`;
+
 function loginPage({ next = "/", error = "" } = {}) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -94,98 +194,103 @@ function loginPage({ next = "/", error = "" } = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Nikola Pejcic — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+${FONTS}
 <style>
-  :root { --ink: #1b1f26; --pink: #ff29a9; --grey: #808080; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 40px 20px;
-         font: 400 16px/24px "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); background: #fafafa; }
-  .wrap { width: 100%; max-width: 420px; }
-  .logo { display: block; width: 56px; height: auto; margin: 0 0 28px; }
-  .card { background: #fff; border: 1px solid #ececee; border-radius: 10px; padding: 32px; }
-  .tag { font: 500 12px/16px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--pink); margin: 0 0 8px; }
-  h1 { font: 600 26px/34px "IBM Plex Sans", sans-serif; margin: 0 0 8px; }
-  .lead { color: #555; margin: 0 0 24px; }
-  label { display: block; font: 500 14px/20px "IBM Plex Sans", sans-serif; margin: 0 0 6px; }
-  .opt { color: var(--grey); font-weight: 400; }
-  input, textarea { width: 100%; font: inherit; color: var(--ink); padding: 10px 12px; border: 1px solid #d4d4d8;
-         border-radius: 6px; background: #fff; margin: 0 0 18px; }
-  textarea { min-height: 112px; resize: vertical; }
-  input:focus, textarea:focus { outline: 2px solid rgba(255,41,169,.35); outline-offset: 1px; border-color: var(--pink); }
-  button.primary { width: 100%; font: 600 16px/24px "IBM Plex Sans", sans-serif; color: #fff; background: var(--ink);
-         border: 0; border-radius: 6px; padding: 11px 16px; cursor: pointer; }
-  button.primary:hover { background: #000; }
-  .switch { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid #f0f0f2; font-size: 15px; color: #555; }
-  .link { color: var(--pink); text-decoration: none; border-bottom: 1px solid rgba(255,41,169,.35); cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; padding: 0; font: inherit; }
-  .back { display: inline-block; margin: 20px 0 0; font-size: 15px; }
-  .error { font-size: 14px; line-height: 20px; color: #bb3f31; background: #fcedec; border-radius: 6px; padding: 8px 12px; margin: 0 0 18px; }
-  .done-mark { width: 40px; height: 40px; border-radius: 50%; background: #edf7ef; display: grid; place-items: center; margin: 0 0 16px; }
-  .small { font-size: 14px; line-height: 20px; color: var(--grey); margin: 0; }
-  .small a { color: var(--grey); }
-  .foot { font-size: 13px; color: var(--grey); margin: 24px 0 0; text-align: center; }
-  .foot a { color: var(--grey); }
-  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; background: #fafafa; }
+${LOGIN_CSS}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <section class="card" id="signin">
-    <svg class="logo" viewBox="0 0 118.5 56.875" role="img" aria-label="Nikola Pejcic"><path d="M51.5 0V56.875H37.8281L17.7109 21.4844V56.875H4V0H17.7109L37.8281 35.3906V0H51.5Z" fill="#1B1F26" fill-opacity="0.72"/><rect x="59.5" y="43.875" width="13" height="13" fill="#FF29A9"/><rect x="80.5" y="43.875" width="13" height="13" fill="#FF29A9" fill-opacity="0.5"/><rect x="101.5" y="43.875" width="13" height="13" fill="#FF29A9" fill-opacity="0.2"/></svg>
-    <h1>Welcome</h1>
-    <p class="lead">This portfolio is shared by invitation. Enter the password you were given.</p>
-    ${error === "wrong" ? `<p class="error" role="alert">That password didn’t work. Check the email or resume I sent you, or request access below.</p>` : ""}
-    ${error === "limit" ? `<p class="error" role="alert">Too many attempts. Please wait a minute and try again.</p>` : ""}
-    <form method="post" action="/__login">
-      <input type="hidden" name="next" value="${esc(next)}">
-      <input type="hidden" name="username" value="guest" autocomplete="username">
-      <label for="p">Password</label>
-      <input id="p" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required autofocus>
-      <button class="primary" type="submit">Sign in</button>
-    </form>
-    <p class="switch">Don’t have the password? <button class="link" type="button" data-show="request">Request access</button></p>
-  </section>
-
-  <section class="card" id="request" hidden>
-    <svg class="logo" viewBox="0 0 118.5 56.875" role="img" aria-label="Nikola Pejcic"><path d="M51.5 0V56.875H37.8281L17.7109 21.4844V56.875H4V0H17.7109L37.8281 35.3906V0H51.5Z" fill="#1B1F26" fill-opacity="0.72"/><rect x="59.5" y="43.875" width="13" height="13" fill="#FF29A9"/><rect x="80.5" y="43.875" width="13" height="13" fill="#FF29A9" fill-opacity="0.5"/><rect x="101.5" y="43.875" width="13" height="13" fill="#FF29A9" fill-opacity="0.2"/></svg>
-    <p class="tag">Request access</p>
-    <h1>Get the password</h1>
-    <p class="lead">Leave your email and a short note, and I’ll send you the password.</p>
-    <form id="reqForm">
-      <label for="e">Work email</label>
-      <input id="e" type="email" autocomplete="email" placeholder="you@company.com" required>
-      <label for="m">Message <span class="opt">(optional)</span></label>
-      <textarea id="m" placeholder="Who you are and the role you’re hiring for"></textarea>
-      <button class="primary" type="submit">Send request</button>
-    </form>
-    <button class="link back" type="button" data-show="signin">← Back to sign in</button>
-  </section>
-
-  <section class="card" id="sent" hidden>
-    <svg class="logo" viewBox="0 0 118.5 56.875" role="img" aria-label="Nikola Pejcic"><path d="M51.5 0V56.875H37.8281L17.7109 21.4844V56.875H4V0H17.7109L37.8281 35.3906V0H51.5Z" fill="#1B1F26" fill-opacity="0.72"/><rect x="59.5" y="43.875" width="13" height="13" fill="#FF29A9"/><rect x="80.5" y="43.875" width="13" height="13" fill="#FF29A9" fill-opacity="0.5"/><rect x="101.5" y="43.875" width="13" height="13" fill="#FF29A9" fill-opacity="0.2"/></svg>
-    <div class="done-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#418b4e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <h1>Almost there</h1>
-    <p class="lead">Your email app should open with the request. Send it, and I’ll email the password to <b id="sentTo"></b>.</p>
-    <p class="small">Nothing opened? Email me at <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
-    <button class="link back" type="button" data-show="signin">← Back to sign in</button>
-  </section>
-
-  <p class="foot">Nikola Pejcic · Design leader · <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
+<main class="lg">${loginCards({ next, error })}
 </main>
-<script>
-  function show(id) { ["signin", "request", "sent"].forEach(function (s) { document.getElementById(s).hidden = s !== id; }); }
-  document.querySelectorAll("[data-show]").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.show); }); });
-  document.getElementById("reqForm").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var email = document.getElementById("e").value.trim();
-    var msg = document.getElementById("m").value.trim();
-    var body = "Hi Nikola,\\n\\nI'd like access to your portfolio.\\n\\nEmail: " + email + (msg ? "\\n\\n" + msg : "") + "\\n";
-    document.getElementById("sentTo").textContent = email;
-    show("sent");
-    window.location.href = "mailto:${CONTACT}?subject=" + encodeURIComponent("Portfolio access request") + "&body=" + encodeURIComponent(body);
-  });
-</script>
+<script>${LOGIN_JS}</script>
 </body>
 </html>`;
+}
+
+// ---- Public preview of the home page ----------------------------------------------------
+// Signed-out visitors to / see the real home intro (title, intro text, featured cards, work
+// list). Everything else is removed on the server before it is sent: every case study, the
+// documentation overlays and the site scripts, so none of it reaches the browser. As soon as
+// the visitor clicks a link or button, or arrives on a #case-study link, the sign-in card
+// slides over the page. Scrolling the preview is free. Only the files the intro needs are public (TEASER_ASSETS).
+const TEASER_PATHS = new Set(["/", "/index.html"]);
+const TEASER_ASSETS = new Set([
+  "/css/home.css", "/favicon.svg", "/img/logo.svg", "/img/bullet.svg", "/img/nulogy-mark.png",
+  "/img/hero-group1.svg", "/img/hero-group2.svg", "/img/hero-group3.svg",
+]);
+
+const GATE_CSS = `
+  .gate { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 40px 20px; overflow-y: auto;
+          background: rgba(250,250,250,.7); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+          opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+  .gate.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+  .gate .lg { transform: translateY(16px); transition: transform .35s ease; }
+  .gate.on .lg { transform: none; }
+  .gate .card { box-shadow: 0 12px 40px rgba(27,31,38,.12); }
+  html.gated, html.gated body, html.gated .scroll { overflow: hidden !important; }
+  @media (prefers-reduced-motion: reduce) { .gate, .gate .lg { transition: none; } }
+${LOGIN_CSS}
+`;
+
+const GATE_JS = `
+(function () {
+  var gate = document.getElementById("gate"), root = document.documentElement, opened = false, armed = true;
+  function open() {
+    if (opened || !armed) return;
+    opened = true;
+    gate.querySelector('input[name="next"]').value = location.pathname + location.search + location.hash;
+    [].forEach.call(document.body.children, function (el) { if (el !== gate) el.inert = true; });
+    gate.inert = false;
+    gate.removeAttribute("aria-hidden");
+    root.classList.add("gated");
+    gate.classList.add("on");
+    setTimeout(function () { document.getElementById("lg-p").focus({ preventScroll: true }); }, 350);
+  }
+  // Close ("Go back", Escape or a click on the blurred page): the preview is usable again, and the
+  // next click on a link brings sign-in back. A short pause first, so the closing click itself
+  // doesn't reopen it straight away.
+  function close() {
+    if (!opened) return;
+    opened = false;
+    armed = false;
+    gate.classList.remove("on");
+    gate.setAttribute("aria-hidden", "true");
+    gate.inert = true;
+    root.classList.remove("gated");
+    [].forEach.call(document.body.children, function (el) { if (el !== gate) el.inert = false; });
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    setTimeout(function () { armed = true; }, 800);
+  }
+  gate.querySelector(".gate-back").addEventListener("click", close);
+  gate.addEventListener("click", function (e) { if (e.target === gate) close(); });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  gate.inert = true;
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("a, button");
+    if (t && !gate.contains(t)) { e.preventDefault(); open(); }
+  }, true);
+  if (location.hash.length > 1) open();
+})();
+`;
+
+async function teaserPage(env, url) {
+  const res = await env.ASSETS.fetch(new Request(url.origin + "/"));
+  const gate = `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Sign in" aria-hidden="true">
+<div class="lg">${loginCards({ autofocus: false, goBack: true, lead: "The full portfolio is shared by invitation. Enter the password you were given to keep reading." })}</div>
+</div>
+<noscript><style>.gate { opacity: 1; visibility: visible; } .gate .lg { transform: none; }</style></noscript>
+<script>${LOGIN_JS}${GATE_JS}</script>`;
+  const out = new HTMLRewriter()
+    .on("head", { element(e) { e.append(`${FONTS}<meta name="robots" content="noindex, nofollow"><style>${GATE_CSS}</style>`, { html: true }); } })
+    .on("article", { element(e) { e.remove(); } })
+    .on("template", { element(e) { e.remove(); } })
+    .on(".doczoom", { element(e) { e.remove(); } })
+    .on(".zoom", { element(e) { e.remove(); } })
+    .on("script", { element(e) { if (!(e.getAttribute("src") || "").includes("cloudflareinsights.com")) e.remove(); } })
+    .on("body", { element(e) { e.append(gate, { html: true }); } })
+    .transform(res);
+  return html(await out.text());
 }
 
 function html(body, status = 200, extra = {}) {
@@ -239,7 +344,12 @@ export default {
       if (basic === false && (await limited(env, request))) return new Response("Too many attempts.", { status: 429 });
       ok = basic === true;
     }
-    if (!ok) return html(loginPage({ next: url.pathname + url.search }), 401);
+    if (!ok) {
+      const read = request.method === "GET" || request.method === "HEAD";
+      if (read && TEASER_PATHS.has(url.pathname)) return teaserPage(env, url);
+      if (read && TEASER_ASSETS.has(url.pathname)) return withHeaders(await env.ASSETS.fetch(request));
+      return html(loginPage({ next: url.pathname + url.search }), 401);
+    }
 
     return withHeaders(await env.ASSETS.fetch(request));
   },

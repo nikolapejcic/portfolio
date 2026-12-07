@@ -1,12 +1,17 @@
 # Deploying the portfolio (password protected)
 
-Last updated: 2026-11-20 (password-only login, two passwords)
+Last updated: 2026-12-07 (public home preview, login slides over on click)
 
 Hosting: Cloudflare Workers (free), code in a private GitHub repo.
 Only the `v2-figma` folder is published (see `wrangler.jsonc`). `worker/index.js`
 shows a branded, password-only login page before any page or image loads, and remembers a
 signed-in visitor for 30 days (signed cookie). Either password works. Older Basic Auth
-logins and older cookies still work. `robots.txt` is the only public file. Login attempts are
+logins and older cookies still work. Signed-out visitors to the home page (`/`) see a public preview: the intro, featured cards and
+work list. Every case study, the documentation overlays and the site scripts are removed by the
+worker before the page is sent, and the sign-in card slides over the page as soon as they click a
+link or arrive on a `#case-study` link ("Go back" closes it). Only the files that preview needs are public
+(`TEASER_ASSETS` in `worker/index.js`, plus `robots.txt`); anything new the intro uses must be added
+there. Every other page still shows the full login page. Login attempts are
 limited to 10 per minute per IP. "Request access" opens the visitor's email app, addressed
 to nikola.pejcic.to@gmail.com.
 
