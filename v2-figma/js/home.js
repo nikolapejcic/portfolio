@@ -83,10 +83,13 @@
 
     // Flatten into entries: numbered sections, and sub-sections lettered a, b, c … under their
     // parent (the article's CSS counters show the full 03b, 03c …).
-    var entries = [{ h: null, label: 'Introduction' }], top = entries[0];
+    // data-toc="headlines": list only the sections, by their headline (no Introduction row,
+    // no eyebrow label), so the first section is 01 (the CSS counter matches).
+    var byHeadline = article.dataset.toc === 'headlines';
+    var entries = byHeadline ? [] : [{ h: null, label: 'Introduction' }], top = entries[0];
     [].forEach.call(heads, function (h) {
       if (h.tagName === 'H2') {
-        top = { h: h, label: h.dataset.label || h.textContent.trim().replace(/^The /, ''), subs: 0 };
+        top = { h: h, label: byHeadline ? h.textContent.trim() : h.dataset.label || h.textContent.trim().replace(/^The /, ''), subs: 0 };
         entries.push(top);
       } else {
         // A labelled section ("03 · Approach") opens with its own titled part, so that title
