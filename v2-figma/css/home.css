@@ -19,7 +19,7 @@
 html, body { height: 100%; }
 body {
   margin: 0;
-  font-family: "Roboto", system-ui, sans-serif;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   color: var(--black);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
@@ -512,24 +512,24 @@ body.reading .fade-bottom { opacity: 1; }
    ===================================================================== */
 :is(#spark-ui, .article.cs) {
   --t-ink: #111; --t-g700: #555; --t-g500: #808080; --t-line: #e8e8e8; --t-accent: var(--pink);
-  --display: 300 48px/56px "Roboto", system-ui, sans-serif;
-  --h2: 700 32px/40px "Roboto", system-ui, sans-serif;
-  --h3: 600 22px/30px "Roboto", system-ui, sans-serif;
-  --quote: 300 28px/40px "Roboto", system-ui, sans-serif;
-  --body: 400 22px/36px "Roboto", system-ui, sans-serif;
-  --small: 400 17px/26px "Roboto", system-ui, sans-serif;
-  --label: 500 12px/16px "Roboto", system-ui, sans-serif;
+  --display: 300 48px/56px "IBM Plex Sans", system-ui, sans-serif;
+  --h2: 700 32px/40px "IBM Plex Sans", system-ui, sans-serif;
+  --h3: 600 22px/30px "IBM Plex Sans", system-ui, sans-serif;
+  --quote: 300 28px/40px "IBM Plex Sans", system-ui, sans-serif;
+  --body: 400 22px/36px "IBM Plex Sans", system-ui, sans-serif;
+  --small: 400 17px/26px "IBM Plex Sans", system-ui, sans-serif;
+  --label: 500 12px/16px "IBM Plex Sans", system-ui, sans-serif;
   --mono: 400 13px/20px "IBM Plex Mono", ui-monospace, monospace;
   color: var(--t-ink);
 }
 @media (max-width: 900px) {
   :is(#spark-ui, .article.cs) {
-    --display: 300 36px/44px "Roboto", system-ui, sans-serif;
-    --h2: 700 26px/34px "Roboto", system-ui, sans-serif;
-    --h3: 600 20px/28px "Roboto", system-ui, sans-serif;
-    --quote: 300 22px/32px "Roboto", system-ui, sans-serif;
-    --body: 400 18px/30px "Roboto", system-ui, sans-serif;
-    --small: 400 16px/24px "Roboto", system-ui, sans-serif;
+    --display: 300 36px/44px "IBM Plex Sans", system-ui, sans-serif;
+    --h2: 700 26px/34px "IBM Plex Sans", system-ui, sans-serif;
+    --h3: 600 20px/28px "IBM Plex Sans", system-ui, sans-serif;
+    --quote: 300 22px/32px "IBM Plex Sans", system-ui, sans-serif;
+    --body: 400 18px/30px "IBM Plex Sans", system-ui, sans-serif;
+    --small: 400 16px/24px "IBM Plex Sans", system-ui, sans-serif;
   }
 }
 
@@ -545,7 +545,12 @@ body.reading .fade-bottom { opacity: 1; }
 :is(#spark-ui, .article.cs) .article-inner > h3.sub { font: var(--h2); letter-spacing: -0.01em; color: var(--t-ink); margin: 40px 0 0; }
 /* Space between a section title and its text */
 :is(#spark-ui, .article.cs) .article-inner > h2:not(.related-title),
-:is(#spark-ui, .article.cs) .article-inner > h3.sub { margin-bottom: 16px; }
+:is(#spark-ui, .article.cs) .article-inner > h3.sub { margin-bottom: 24px; }
+/* Paragraph to paragraph: 32px (other blocks keep their 40px) */
+:is(#spark-ui, .article.cs) .article-inner > p:not(.pull):has(+ p:not(.pull)),
+:is(#spark-ui, .article.cs) .p > p:has(+ p) { padding-bottom: 32px; }
+/* Drop the older article h2's 24px bottom padding so sections and sub-sections share the same 24px gap */
+:is(#spark-ui, .article.cs) .article-inner > h2:not(.related-title) { padding-bottom: 0; }
 
 /* h3: every item title */
 :is(#spark-ui, .article.cs) .phases b, :is(#spark-ui, .article.cs) .ex b, :is(#spark-ui, .article.cs) .parts dt,
@@ -556,7 +561,10 @@ body.reading .fade-bottom { opacity: 1; }
 /* quote */
 :is(#spark-ui, .article.cs) p.pull { font: var(--quote); color: var(--t-ink); }
 /* A quote that opens a section sits closer to its title and text */
-:is(#spark-ui, .article.cs) .article-inner > h2 + p.pull { margin: 24px 0 40px; }
+:is(#spark-ui, .article.cs) .article-inner > h2 + p.pull { margin: 0 0 40px; }
+/* Right after a heading, lists and quotes start at the heading's own gap like a paragraph does */
+:is(#spark-ui, .article.cs) :is(h2, h3) + .p > :is(ol, ul).steps:first-child,
+:is(#spark-ui, .article.cs) :is(h2, h3) + :is(ol, ul).steps { margin-top: 0; }
 
 /* body */
 :is(#spark-ui, .article.cs) p, :is(#spark-ui, .article.cs) .p, :is(#spark-ui, .article.cs) .p > p { font: var(--body); color: var(--t-ink); }
@@ -666,9 +674,10 @@ body.reading .fade-bottom { opacity: 1; }
   :is(#spark-ui, .article.cs) .stats b { font-size: 40px; line-height: 46px; }
 }
 
-/* Display: Big Shoulders Display. First title line centres on the pink line under the logo. */
-:is(#spark-ui, .article.cs) h1 { font: 700 84px/1 "Big Shoulders Display", "IBM Plex Sans", sans-serif; letter-spacing: .005em; }
-:is(#spark-ui, .article.cs) .stats b { font: 700 56px/60px "Big Shoulders Display", "IBM Plex Sans", sans-serif; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+/* Display: Barlow Condensed, via --display-font. First title line centres on the pink line under the logo. */
+:root { --display-font: "Barlow Condensed", "IBM Plex Sans", sans-serif; }
+:is(#spark-ui, .article.cs) h1 { font: 700 84px/1 var(--display-font); letter-spacing: .005em; }
+:is(#spark-ui, .article.cs) .stats b { font: 700 56px/60px var(--display-font); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
 @media (min-width: 901px) { :is(#spark-ui, .article.cs) h1 { margin-top: -16.6px; } }
 @media (max-width: 900px) {
   :is(#spark-ui, .article.cs) h1 { font-size: 52px; }
@@ -898,16 +907,16 @@ span.item.soon { color: var(--t-g500, #808080); }
 .featured { position: absolute; top: 96px; left: 0; right: 0; z-index: 1;
   transition: opacity var(--open) var(--ease), visibility 0s linear var(--open); }
 body.reading .featured { opacity: 0; visibility: hidden; }
-.featured .f-label { margin: 0 0 16px; font: 500 12px/16px "Roboto", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--pink); }
+.featured .f-label { margin: 0 0 16px; font: 500 12px/16px "IBM Plex Sans", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--pink); }
 .featured .f-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .featured .rel { display: flex; flex-direction: column; gap: 6px; padding: 24px; background: #fff;
   border: 1px solid #e8e8e8; border-radius: 6px; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
 .featured .rel:hover { border-color: var(--pink); box-shadow: 0 6px 20px rgba(255,41,169,.10); }
-.featured .rel .tag { font: 500 12px/16px "Roboto", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--pink); }
-.featured .rel b { font: 600 22px/30px "Roboto", system-ui, sans-serif; color: #111; }
-.featured .rel p { margin: 0; font: 400 17px/26px "Roboto", system-ui, sans-serif; color: #555; }
+.featured .rel .tag { font: 500 12px/16px "IBM Plex Sans", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--pink); }
+.featured .rel b { font: 600 22px/30px "IBM Plex Sans", system-ui, sans-serif; color: #111; }
+.featured .rel p { margin: 0; font: 400 17px/26px "IBM Plex Sans", system-ui, sans-serif; color: #555; }
 .featured .rel.cta { border-color: var(--pink); background: #fff8fc; }
-.featured .rel .go { margin-top: auto; padding-top: 12px; font: 500 15px/20px "Roboto", system-ui, sans-serif; color: var(--pink); }
+.featured .rel .go { margin-top: auto; padding-top: 12px; font: 500 15px/20px "IBM Plex Sans", system-ui, sans-serif; color: var(--pink); }
 @media (max-width: 1200px) { .featured .f-grid { grid-template-columns: 1fr 1fr; } .featured .rel.cta { grid-column: span 2; } }
 @media (max-width: 900px) {
   .featured { position: static; padding: 24px 0 8px; }
@@ -916,10 +925,10 @@ body.reading .featured { opacity: 0; visibility: hidden; }
 }
 
 /* Home intro (moved from the sidebar into the main column) */
-.featured .home-intro { margin-bottom: 56px; max-width: 840px; }
-.featured .home-intro .lead-p { margin: 0 0 20px; font: 300 32px/44px "Roboto", system-ui, sans-serif; color: #555; }
+.featured .home-intro { margin-bottom: 96px; max-width: 840px; }
+.featured .home-intro .lead-p { margin: 0 0 20px; font: 300 32px/44px "IBM Plex Sans", system-ui, sans-serif; color: #555; }
 .featured .home-intro .lead-p strong { font-weight: 600; color: #111; }
-.featured .home-intro .sub { margin: 0; font: 400 18px/30px "Roboto", system-ui, sans-serif; color: #555; max-width: 720px; }
+.featured .home-intro .sub { margin: 0; font: 400 18px/30px "IBM Plex Sans", system-ui, sans-serif; color: #555; max-width: 720px; }
 /* Hero art is background only: content may sit on top of it */
 .hero { z-index: 0; }
 .featured { z-index: 2; }
@@ -945,13 +954,13 @@ body.reading .featured { opacity: 0; visibility: hidden; }
 
 /* Sidebar footer: name and tagline above the icons */
 .contact .me { display: flex; flex-direction: column; margin-bottom: 12px; }
-.contact .me b { font: 600 18px/26px "Roboto", system-ui, sans-serif; color: #111; }
+.contact .me b { font: 600 18px/26px "IBM Plex Sans", system-ui, sans-serif; color: #111; }
 .contact .me span { font: 400 13px/20px "IBM Plex Mono", ui-monospace, monospace; color: #808080; letter-spacing: .02em; }
 
 /* Sidebar footer pinned to the bottom: "Nikola Pejcic — Design leader | icons" */
 .side-inner { min-height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
 .contact { margin-top: auto; padding: 40px 0 28px !important; flex-direction: row !important; align-items: center; gap: 16px; }
-.contact .me { flex-direction: row; display: block; margin: 0; font: 400 14px/20px "Roboto", system-ui, sans-serif; color: #808080; white-space: nowrap; }
+.contact .me { flex-direction: row; display: block; margin: 0; font: 400 14px/20px "IBM Plex Sans", system-ui, sans-serif; color: #808080; white-space: nowrap; }
 .contact .me .nm, .contact .me span { font: inherit; color: inherit; letter-spacing: 0; }
 .contact .sep { width: 1px; height: 20px; background: #e8e8e8; flex: none; }
 .contact .icons { margin: 0; }
@@ -1670,7 +1679,7 @@ body.reading .featured { transform: translateY(8px); }
 /* gate label chip */
 #discovery-process .dp .gl-l .gl-n { margin-inline-end: 4px; font: 600 10px/14px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
 
-#discovery-process .dp .ph-h { font: 700 32px/1 "Big Shoulders Display", "IBM Plex Sans", sans-serif; color: #1b1f26; padding-bottom: 10px; border-bottom: 3px solid #1b1f26; margin-bottom: 14px; }
+#discovery-process .dp .ph-h { font: 700 32px/1 var(--display-font); color: #1b1f26; padding-bottom: 10px; border-bottom: 3px solid #1b1f26; margin-bottom: 14px; }
 
 /* board: phases left to right, gates as full-height lines; scrolls sideways */
 #discovery-process .dp .board-wrap { overflow-x: auto; margin-top: 24px; padding-bottom: 16px; scrollbar-width: thin; scrollbar-color: #ccc transparent; }
@@ -1797,9 +1806,10 @@ body.reading .featured { transform: translateY(8px); }
 #design-team .vtxt .vnum { color: var(--pink); font-weight: 300; margin-right: 10px; }
 @media (min-width: 901px) { #design-team.article .stats { grid-template-columns: 1.4fr repeat(2, 1fr); } }
 /* Home headline uses the case-study title style */
-.featured .home-intro .lead-p { margin-bottom: 32px; font: 700 84px/1 "Big Shoulders Display", "IBM Plex Sans", sans-serif; letter-spacing: .005em; color: #5A5D62; text-wrap: balance; }
+.featured .home-intro { container-type: inline-size; }   /* headline scales with its column so it stays on two lines */
+.featured .home-intro .lead-p { margin-bottom: 32px; font: 700 min(94px, 12cqi)/.96 var(--display-font); letter-spacing: -.005em; color: #5A5D62; text-wrap: balance; }
 .featured .home-intro .lead-p strong { font-weight: inherit; color: inherit; }
-@media (max-width: 900px) { .featured .home-intro .lead-p { font-size: 52px; line-height: 1; } }
+@media (max-width: 900px) { .featured .home-intro .lead-p { font-size: 62px; line-height: .96; } }
 .featured .home-intro .lead-p em { font-style: normal; color: var(--pink); }
 /* Related case studies: available ones read as clickable */
 :is(#spark-ui, .article.cs) .rel[href] { transition: border-color .15s, box-shadow .15s; }
@@ -1878,13 +1888,13 @@ body.reading .featured { transform: translateY(8px); }
 
 /* ---------- TEMPORARY title trials across the site: ?tv=b | e | f (remove once a direction is chosen) ---------- */
 /* B: product name as the hero, the idea as a calm subtitle (only titles that have a name) */
-body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-name { display: block; font-size: 112px; line-height: 1.02; font-weight: 800; }
+body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-name { display: block; font-size: 88px; line-height: 1.02; font-weight: 800; }
 body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-sep { display: none; }
 body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) .tv-rest { display: block; margin-top: 4px; font: 300 30px/40px "IBM Plex Sans", sans-serif; letter-spacing: 0; color: #444; text-wrap: balance; }
 body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) .tv-rest em { font-weight: 400; }
 body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-rest::first-letter { text-transform: uppercase; }
 /* Centre the name's first line (baseline to cap top) on the sidebar divider under the logo */
-@media (min-width: 901px) { body[data-tv="b"] :is(#spark-ui, .article.cs) h1.tv:has(.tv-name) { margin-top: -26.8px; } }
+@media (min-width: 901px) { body[data-tv="b"] :is(#spark-ui, .article.cs) h1.tv:has(.tv-name) { margin-top: -15px; } }
 /* More room between the tagline and the start of the article */
 body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) { padding-bottom: 80px; }
 @media (max-width: 900px) { body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) { padding-bottom: 56px; } }
@@ -1901,7 +1911,7 @@ body[data-tv="e"] .featured .home-intro .lead-p em { font-weight: 800; color: #1
 /* F: editorial — small pink name on a hairline, serif headline with a pink italic accent */
 body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-name {
   display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
-  font: 700 24px/1 "Big Shoulders Display", sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--pink);
+  font: 700 24px/1 var(--display-font); letter-spacing: .03em; text-transform: uppercase; color: var(--pink);
 }
 body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-name::after { content: ""; flex: 1; height: 1px; background: #e6e6e6; }
 body[data-tv="f"] :is(#spark-ui, .article) h1.tv .tv-sep { display: none; }
@@ -1934,3 +1944,23 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 .docpage.pb .cp-who { margin: 0 0 4px !important; }
 .docpage.pb .cp-step .dp-rules { margin: 0 0 10px; }
 @media (max-width: 900px) { .docpage.pb .cp-grid { grid-template-columns: 1fr; } }
+
+/* Metrics sit on the same light grey panel as the diagrams, each number centred over its label.
+   .stats.stats.stats outranks the older per-variant rules (even, lead, k3, s4) without changing their columns. */
+:is(#spark-ui, .article.cs) .stats.stats.stats {
+  background: #fafafa; border-radius: 10px; padding: 40px 32px; margin: 0 0 40px;
+  column-gap: 32px; row-gap: 32px; align-items: end;
+}
+:is(#spark-ui, .article.cs) .stats.stats.stats > div {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  text-align: center; align-self: stretch; padding: 0; border: 0;
+}
+@media (max-width: 900px) { :is(#spark-ui, .article.cs) .stats.stats.stats { padding: 32px 20px; column-gap: 20px; } }
+/* Thin dividers between metrics, centred in the 32px gap. Only on wide screens, where every row
+   layout keeps its cells side by side; narrower grids wrap and a divider would start a row. */
+@media (min-width: 1201px) {
+  :is(#spark-ui, .article.cs) .stats.stats.stats > div { position: relative; }
+  :is(#spark-ui, .article.cs) .stats.stats.stats > div + div::before {
+    content: ""; position: absolute; left: -16px; top: 0; bottom: 0; width: 1px; background: #e4e4e7;
+  }
+}
