@@ -1935,6 +1935,9 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 
 /* Focus handed back to a trigger after an overlay closes: keep focus there, but no ring (see quietFocus) */
 .quiet-focus:focus, .quiet-focus:focus-visible { outline: none; }
+/* A case study is a scrolling reading area, not a control. Opening one from a #link (a shared
+   link, or landing back after signing in) gives it focus so the keyboard scrolls it; no ring. */
+.article:focus, .article:focus-visible, .main:focus, .main:focus-visible { outline: none; }
 
 /* ---------- NDS: new component process (inline diagram + overlay) ---------- */
 :is(#nds, .docpage.pb) .cflow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start;

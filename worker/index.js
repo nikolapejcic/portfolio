@@ -4,8 +4,8 @@
 //   SITE_PASS_2     optional second password
 //   SESSION_SECRET  signs the session cookie (falls back to SITE_PASS if missing)
 // SITE_USER (wrangler.jsonc) is only kept so older cookies and Basic Auth logins still work.
-// Signed-out visitors to the home page get a public preview of its intro, with the sign-in
-// card sliding over it once they click into the site (see teaserPage). Any other page gets a branded,
+// Signed-out visitors to the home page get a public preview: the home intro and the opening
+// of each case study, with the sign-in card sliding over once they scroll a case study (see teaserPage). Any other page gets a branded,
 // password-only login page. The
 // "Request access" form opens the visitor's own email app, addressed to Nikola.
 
@@ -208,17 +208,22 @@ ${LOGIN_CSS}
 </html>`;
 }
 
-// ---- Public preview of the home page ----------------------------------------------------
-// Signed-out visitors to / see the real home intro (title, intro text, featured cards, work
-// list). Everything else is removed on the server before it is sent: every case study, the
-// documentation overlays and the site scripts, so none of it reaches the browser. As soon as
-// the visitor clicks a link or button, or arrives on a #case-study link, the sign-in card
-// slides over the page. Scrolling the preview is free. Only the files the intro needs are public (TEASER_ASSETS).
+// ---- Public preview ---------------------------------------------------------------------
+// Signed-out visitors to / get the real site, trimmed on the server before it is sent: the home
+// intro, featured cards and work list, and for each case study only its opening (title, intro,
+// key facts and hero art, everything above its first section heading). The rest of every case
+// study (apart from its section titles, kept hidden for the sidebar outline), the documentation
+// overlays and their templates never reach the browser. Links work, so
+// visitors can open a case study and read its opening; once they scroll inside a case study (or
+// press "Sign in to keep reading") the sign-in card slides over the page. "Go back" closes it and
+// leaves the visitor where they were. Only the files the preview needs are public (teaserAsset).
 const TEASER_PATHS = new Set(["/", "/index.html"]);
 const TEASER_ASSETS = new Set([
-  "/css/home.css", "/favicon.svg", "/img/logo.svg", "/img/bullet.svg", "/img/nulogy-mark.png",
-  "/img/hero-group1.svg", "/img/hero-group2.svg", "/img/hero-group3.svg",
+  "/css/home.css", "/js/home.js", "/favicon.svg", "/img/logo.svg", "/img/bullet.svg", "/img/nulogy-mark.png",
+  "/img/hero-group1.svg", "/img/hero-group2.svg", "/img/hero-group3.svg", "/img/cubes.svg", "/img/cubes-pair.svg",
 ]);
+// Case-study hero art (img/art-*.svg) sits in each case study's opening, so it is public too.
+const teaserAsset = (path) => TEASER_ASSETS.has(path) || /^\/img\/art-[\w-]+\.svg$/.test(path);
 
 const GATE_CSS = `
   .gate { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 40px 20px; overflow-y: auto;
@@ -229,27 +234,32 @@ const GATE_CSS = `
   .gate.on .lg { transform: none; }
   .gate .card { box-shadow: 0 12px 40px rgba(27,31,38,.12); }
   html.gated, html.gated body, html.gated .scroll { overflow: hidden !important; }
+  .article .gate-stub { display: none !important; }
+  .article .gate-more { margin: 40px 0 0; padding: 32px 0 0; border-top: 1px solid #ececee; }
+  .article .gate-more button { font: 600 16px/24px "IBM Plex Sans", sans-serif; color: #fff; background: #1b1f26;
+          border: 0; border-radius: 6px; padding: 11px 20px; cursor: pointer; }
+  .article .gate-more button:hover { background: #000; }
   @media (prefers-reduced-motion: reduce) { .gate, .gate .lg { transition: none; } }
 ${LOGIN_CSS}
 `;
 
 const GATE_JS = `
 (function () {
-  var gate = document.getElementById("gate"), root = document.documentElement, opened = false, armed = true;
+  var gate = document.getElementById("gate"), root = document.documentElement, body = document.body,
+      opened = false, armed = true;
   function open() {
     if (opened || !armed) return;
     opened = true;
     gate.querySelector('input[name="next"]').value = location.pathname + location.search + location.hash;
-    [].forEach.call(document.body.children, function (el) { if (el !== gate) el.inert = true; });
+    [].forEach.call(body.children, function (el) { if (el !== gate) el.inert = true; });
     gate.inert = false;
     gate.removeAttribute("aria-hidden");
     root.classList.add("gated");
     gate.classList.add("on");
     setTimeout(function () { document.getElementById("lg-p").focus({ preventScroll: true }); }, 350);
   }
-  // Close ("Go back", Escape or a click on the blurred page): the preview is usable again, and the
-  // next click on a link brings sign-in back. A short pause first, so the closing click itself
-  // doesn't reopen it straight away.
+  // "Go back", Escape or a click on the blurred page closes the card; the next scroll brings it back
+  // (after a short pause, so a scroll still coasting doesn't reopen it at once).
   function close() {
     if (!opened) return;
     opened = false;
@@ -258,19 +268,42 @@ const GATE_JS = `
     gate.setAttribute("aria-hidden", "true");
     gate.inert = true;
     root.classList.remove("gated");
-    [].forEach.call(document.body.children, function (el) { if (el !== gate) el.inert = false; });
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    [].forEach.call(body.children, function (el) { if (el !== gate) el.inert = false; });
+    // Hand focus back to the page without a focus ring (the site's .quiet-focus style), so
+    // keyboard scrolling keeps working and the ring returns once focus moves on.
+    var back = document.querySelector(".article.on") || document.querySelector(".main");
+    if (back) {
+      if (!back.hasAttribute("tabindex")) back.setAttribute("tabindex", "-1");
+      back.classList.add("quiet-focus");
+      back.addEventListener("blur", function () { back.classList.remove("quiet-focus"); }, { once: true });
+      back.focus({ preventScroll: true, focusVisible: false });
+    }
     setTimeout(function () { armed = true; }, 800);
   }
+  gate.inert = true;
+  // "Go back" just closes the card; the visitor stays where they are.
   gate.querySelector(".gate-back").addEventListener("click", close);
   gate.addEventListener("click", function (e) { if (e.target === gate) close(); });
   window.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-  gate.inert = true;
+
+  // Scrolling inside a case study opens sign-in. The home page scrolls freely.
+  var reading = function () { return body.classList.contains("reading"); };
+  ["wheel", "touchmove"].forEach(function (t) {
+    window.addEventListener(t, function (e) { if (reading() && e.target.closest && e.target.closest(".article")) open(); }, { passive: true, capture: true });
+  });
+  document.addEventListener("scroll", function (e) {
+    var el = e.target;
+    if (reading() && el.classList && el.classList.contains("article") && el.scrollTop > 24) open();
+  }, { passive: true, capture: true });
+  window.addEventListener("keydown", function (e) {
+    if (reading() && !opened && ["ArrowDown", "PageDown", "End", " ", "Spacebar"].indexOf(e.key) > -1 && !gate.contains(e.target)) {
+      e.preventDefault(); open();
+    }
+  });
+  // "Sign in to keep reading", or any section in the sidebar outline, opens sign-in.
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("a, button");
-    if (t && !gate.contains(t)) { e.preventDefault(); open(); }
-  }, true);
-  if (location.hash.length > 1) open();
+    if (e.target.closest(".gate-open, .toc-sub a")) { e.preventDefault(); armed = true; open(); }
+  });
 })();
 `;
 
@@ -281,13 +314,28 @@ async function teaserPage(env, url) {
 </div>
 <noscript><style>.gate { opacity: 1; visibility: visible; } .gate .lg { transform: none; }</style></noscript>
 <script>${LOGIN_JS}${GATE_JS}</script>`;
+  // Inside each case study, drop everything from its first section heading onwards.
+  let cut = false;
   const out = new HTMLRewriter()
     .on("head", { element(e) { e.append(`${FONTS}<meta name="robots" content="noindex, nofollow"><style>${GATE_CSS}</style>`, { html: true }); } })
-    .on("article", { element(e) { e.remove(); } })
+    .on("article", { element() { cut = false; } })
+    .on("article .article-inner > *", { element(e) {
+      if (e.tagName === "h2") cut = true;
+      if (!cut) return;
+      // Section titles stay (hidden) so the sidebar can still list the case study's outline;
+      // everything else after the opening is dropped.
+      const cls = e.getAttribute("class") || "";
+      const heading = (e.tagName === "h2" && !/\brelated-title\b/.test(cls)) || (e.tagName === "h3" && /\bsub\b/.test(cls));
+      if (heading) e.setAttribute("class", (cls + " gate-stub").trim());
+      else e.remove();
+    } })
+    .on("article .article-inner", { element(e) { e.append(`<p class="gate-more"><button class="gate-open" type="button">Sign in to keep reading</button></p>`, { html: true }); } })
     .on("template", { element(e) { e.remove(); } })
     .on(".doczoom", { element(e) { e.remove(); } })
-    .on(".zoom", { element(e) { e.remove(); } })
-    .on("script", { element(e) { if (!(e.getAttribute("src") || "").includes("cloudflareinsights.com")) e.remove(); } })
+    .on("script", { element(e) {
+      const src = e.getAttribute("src") || "";
+      if (!src.includes("cloudflareinsights.com") && src !== "js/home.js") e.remove();
+    } })
     .on("body", { element(e) { e.append(gate, { html: true }); } })
     .transform(res);
   return html(await out.text());
@@ -347,7 +395,7 @@ export default {
     if (!ok) {
       const read = request.method === "GET" || request.method === "HEAD";
       if (read && TEASER_PATHS.has(url.pathname)) return teaserPage(env, url);
-      if (read && TEASER_ASSETS.has(url.pathname)) return withHeaders(await env.ASSETS.fetch(request));
+      if (read && teaserAsset(url.pathname)) return withHeaders(await env.ASSETS.fetch(request));
       return html(loginPage({ next: url.pathname + url.search }), 401);
     }
 
