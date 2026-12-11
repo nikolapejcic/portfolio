@@ -7,8 +7,9 @@
   --grey: #808080;
   --white: #fff;
   --side-left: 48px;     /* sidebar x */
-  --side-w: 480px;       /* sidebar width */
-  --main-left: 620px;    /* article column x */
+  --side-gap: 92px;      /* sidebar -> article gap (620 - 48 - 480) */
+  --side-w: min(480px, calc(50vw - var(--side-left)));    /* sidebar width; never more than half the window */
+  --main-left: calc(var(--side-left) + var(--side-w) + var(--side-gap));   /* article column x: 620 at full width */
   --main-w: 960px;       /* article column width */
   --ease: cubic-bezier(.4, 0, .2, 1);
   --open: 600ms;         /* intro -> article */
@@ -438,7 +439,7 @@ body.reading .fade-bottom { opacity: 1; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1100px) {
-  :root { --main-left: 576px; }
+  :root { --side-gap: 48px; }
   .hero { display: none; }
 }
 @media (max-width: 900px) {
@@ -1991,16 +1992,7 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 #job-page .jp-col { display: flex; flex-direction: column; gap: 10px; }
 @media (max-width: 720px) { #job-page .jp-two { grid-template-columns: 1fr; } }
 /* job page structure grid: functional areas (rows) × production areas (columns) */
-#job-page .jp-mx-wrap { overflow-x: auto; }
-#job-page .jp-mx { display: grid; grid-template-columns: 130px repeat(5, minmax(76px, 1fr)); column-gap: 10px; row-gap: 0; min-width: 560px; }
-#job-page .jp-mx > div { display: flex; align-items: center; }
-#job-page .jp-mx .r { font: 500 14px/18px "IBM Plex Sans", sans-serif; color: #111; padding-right: 8px; min-height: 52px; }
 /* swim lanes: one vertical lane per production area */
-#job-page .jp-mx .h, #job-page .jp-mx .c { background: #fff; border-left: 1px solid #ececef; border-right: 1px solid #ececef; justify-content: center; }
-#job-page .jp-mx .h { border-top: 1px solid #ececef; border-radius: 8px 8px 0 0; padding: 14px 6px 10px; text-align: center; color: #b0006f; }
-#job-page .jp-mx .c { padding: 5px 8px; min-height: 52px; }
-#job-page .jp-mx .c.end { border-bottom: 1px solid #ececef; border-radius: 0 0 8px 8px; padding-bottom: 12px; min-height: 59px; }
-#job-page .jp-mx .tile { flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #ffe8f5; box-shadow: inset 0 0 0 1.5px #ff29a9; }
 #job-page .jp-gl { display: flex; flex-direction: column; gap: 4px; width: 60%; }
 #job-page .jp-gl i { display: block; height: 4px; border-radius: 2px; background: #ff29a9; opacity: .45; }
 #job-page .jp-gl i:nth-child(2) { width: 70%; }
@@ -2014,8 +2006,6 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 #job-page .jp-gl.act i + i { display: none; }
 #job-page .jp-gl.tbl i { height: 3px; opacity: .3; width: 100%; }
 #job-page .jp-gl.tbl i:first-child { opacity: .6; }
-#job-page .jp-mx { grid-template-columns: 160px repeat(5, minmax(76px, 1fr)); }
-#job-page .jp-mx .r small { display: block; margin-top: 2px; font: 400 12px/16px "IBM Plex Sans", sans-serif; color: #808080; }
 #job-page .jp-gl.btns { flex-direction: row; gap: 4px; width: 78%; }
 #job-page .jp-gl.btns i { flex: 1; height: 12px; width: auto; border-radius: 3px; background: #fff; border: 1.5px solid #ff29a9; opacity: 1; }
 #job-page .jp-mg { display: block; width: 46px; height: 23px; margin: 0 auto; }
@@ -2044,3 +2034,50 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 /* job page hero: flat drawing tilted back in real perspective */
 .cs-art.jp-art { position: relative; aspect-ratio: 900 / 440; background: #fff0f8; }
 .cs-art.jp-art img { position: absolute; width: 165%; left: -8%; top: -40%; transform-origin: 34% 38%; transform: perspective(1800px) rotateX(42deg) rotateZ(-20deg); }
+/* narrow desktop: the sidebar is capped at half the window, so pull the contact icons together to keep the row inside it */
+@media (min-width: 901px) and (max-width: 1100px) { .contact .icons { gap: 0; } }
+/* job page information architecture, in the style of the AI knowledge workflow diagram */
+#job-page .ia-wrap { overflow-x: auto; background: #fafafa; border-radius: 10px; padding: 24px 20px; }
+#job-page .ia { display: grid; grid-template-columns: 1.25fr repeat(5, minmax(0, 1fr)); grid-template-rows: auto repeat(4, auto); column-gap: 8px; min-width: 600px; }
+#job-page .ia-bg { grid-row: 1 / -1; border-radius: 8px; }
+#job-page .ia-bg.key { background: #f4f4f5; box-shadow: inset 0 0 0 1px #e4e4e7; }
+#job-page .ia-bg.lane { background: #ffe8f5; }
+#job-page .ia-h, #job-page .ia-c { grid-row: 1; position: relative; padding: 4px 8px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#job-page .ia-h { padding: 14px 8px 10px; gap: 2px; justify-content: flex-end; }
+#job-page .ia-h em { font: var(--label); font-style: normal; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #b0006f; }
+#job-page .ia-h.key em { color: #555; }
+#job-page .ia-h b { font: 500 14px/19px "IBM Plex Sans", sans-serif; color: var(--t-ink); }
+#job-page .ia-c.last { padding-bottom: 12px; }
+#job-page .ia .chip { width: 100%; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; border-radius: 6px; padding: 6px 8px; }
+#job-page .ia-c.key .chip { border: 1px solid #e4e4e7; }
+#job-page .ia .chip b { font: 500 12.5px/16px "IBM Plex Sans", sans-serif; color: var(--t-ink); }
+#job-page .ia .chip small { font: 400 10.5px/14px "IBM Plex Sans", sans-serif; color: #666; }
+#job-page .ia .chip.g .jp-gl { width: 64%; }
+#job-page .ia-legend { display: flex; justify-content: flex-end; gap: 16px; margin-top: -4px; font: var(--label); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+#job-page .ia-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#job-page .ia-legend span::before { content: ""; width: 12px; height: 12px; border-radius: 3px; }
+#job-page .ia-legend .ar { color: #b0006f; } #job-page .ia-legend .ar::before { background: #ffe8f5; border: 1px solid #ffb3dd; }
+#job-page .ia-legend .fg { color: #3f3f46; } #job-page .ia-legend .fg::before { background: #f4f4f5; border: 1px solid #d4d4d8; }
+#job-page .diagram-fig:has(.ia-legend) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline; }
+#job-page .diagram-fig:has(.ia-legend) > .ia-wrap { grid-column: 1 / -1; }
+#job-page .diagram-fig:has(.ia-legend) > .caption { grid-row: 2; grid-column: 1; }
+#job-page .diagram-fig:has(.ia-legend) > .ia-legend { grid-row: 2; grid-column: 2; margin-top: 0; }
+#job-page .ia-c.key .chip { background: none; border: 0; padding: 6px 4px; }
+/* horizontal lanes: one per functional group, crossing the area lanes */
+#job-page .ia { row-gap: 6px; }
+#job-page .ia-row { grid-column: 1 / -1; margin: 0 -6px; border-radius: 8px; background: rgba(24, 24, 27, .045); box-shadow: inset 0 0 0 1px rgba(24, 24, 27, .06); }
+#job-page .ia-c { padding-top: 6px; padding-bottom: 6px; }
+#job-page .ia-c.last { padding-bottom: 6px; }
+#job-page .ia-bg { margin-bottom: -6px; }
+/* horizontal lanes run edge to edge and touch */
+#job-page .ia { row-gap: 0; }
+#job-page .ia-row { margin: 0 -20px; border-radius: 0; box-shadow: none; background: rgba(24, 24, 27, .035); border-top: 1px solid rgba(24, 24, 27, .07); }
+#job-page .ia-row:nth-of-type(even) { background: rgba(24, 24, 27, .055); }
+#job-page .ia-row[style*="grid-row:5"] { border-bottom: 1px solid rgba(24, 24, 27, .07); }
+#job-page .ia-c { padding-top: 8px; padding-bottom: 8px; }
+#job-page .ia-c.last { padding-bottom: 8px; }
+#job-page .ia-bg { margin-bottom: 0; }
+#job-page .ia-row[style*="grid-row:5"] { border-bottom: 0; margin-bottom: -10px; }
+#job-page .ia-bg { margin-bottom: 0; }
+#job-page .ia-wrap { padding-bottom: 30px; }
+#job-page .ia-h { justify-content: flex-start; }
