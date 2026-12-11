@@ -1860,15 +1860,8 @@ body.reading .featured { transform: translateY(8px); }
   }
   .all-work:hover { color: #333; border-color: #d6d6d6; background: #fafafa; }
   .all-work:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
-  /* The icon shows the action: open eye to show the other work, closed eye to hide it again */
-  .all-work svg { width: 13px; height: 13px; flex: none; margin-top: -1px; }
-  .all-work .eye-off, .all-work[aria-expanded="true"] .eye-on { display: none; }
-  .all-work[aria-expanded="true"] .eye-off { display: block; }
+  /* one card while the other case studies are hidden, a stack of cards once they're shown */
   body.reading .all-work { max-height: 32px; opacity: 1; pointer-events: auto; padding: 4px 10px 4px 8px; border-width: 1px; }   /* no space taken when hidden */
-  /* On the open case study's title row, pinned to the right of the title */
-  .sections li:has(> .all-work) { position: relative; }
-  .sections li > .all-work { position: absolute; top: 4px; right: 0; }
-  .sections li:has(> .all-work) > a.item { padding-right: 108px; }
 
   /* Everything that can fold away animates its height, fade and spacing */
   .sections { transition: gap var(--open) var(--ease); }
@@ -1900,12 +1893,6 @@ body[data-tv="b"] :is(#spark-ui, .article) h1.tv .tv-rest::first-letter { text-t
 /* More room between the tagline and the start of the article */
 body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) { padding-bottom: 80px; }
 @media (max-width: 900px) { body[data-tv="b"] :is(#spark-ui, .article) h1.tv:has(.tv-name) { padding-bottom: 56px; } }
-/* Spark UI only: tagline beside the name, sharing its baseline */
-@media (min-width: 901px) {
-  body[data-tv="b"] #spark-ui h1.tv:has(.tv-name) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 24px; }
-  body[data-tv="b"] #spark-ui h1.tv:has(.tv-name) .tv-name { flex: none; }
-  body[data-tv="b"] #spark-ui h1.tv:has(.tv-name) .tv-rest { flex: 1 1 260px; margin-top: 0; }
-}
 
 /* E: weight contrast in one typeface, no colour, no punctuation */
 body[data-tv="e"] :is(#spark-ui, .article) h1.tv,
@@ -1984,7 +1971,7 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
   #job-page .jp { padding: 16px; }
 }
 /* real prototype screenshots */
-#job-page .jp-shot { border: 1px solid #e4e4e7; border-radius: 8px; overflow: hidden; background: #fff; }
+#job-page .jp-shot { border: 1px solid #f0f0f2; border-radius: 8px; overflow: hidden; background: #fff; }
 #job-page .jp-shot img { display: block; width: 100%; height: auto; }
 #job-page .diagram-fig .caption { display: flex; justify-content: space-between; gap: 24px; }
 #job-page .diagram-fig .caption span:last-child:not(:first-child) { white-space: nowrap; }
@@ -2010,23 +1997,26 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 #job-page .jp-gl.btns i { flex: 1; height: 12px; width: auto; border-radius: 3px; background: #fff; border: 1.5px solid #ff29a9; opacity: 1; }
 #job-page .jp-mg { display: block; width: 46px; height: 23px; margin: 0 auto; }
 /* three old job pages → one (placeholder screens until real ones are in) */
-#job-page .jp-merge { display: grid; grid-template-columns: 1fr auto 1.15fr; align-items: center; gap: 20px; padding: 36px 28px; background: #f4f4f5; }
+#job-page .jp-merge { display: grid; grid-template-columns: 1fr auto 1.15fr; align-items: center; gap: 28px; padding: 36px 28px; background: radial-gradient(60% 70% at 22% 30%, rgba(255, 0, 140, .08), transparent 70%), radial-gradient(50% 60% at 80% 75%, rgba(60, 120, 255, .08), transparent 70%), #fff; border-radius: 8px; }
 #job-page .jp-merge .stack { position: relative; aspect-ratio: 4 / 3.2; }
-#job-page .jp-merge .win { background: #fff; border: 1px solid #e4e4e7; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, .08); display: flex; flex-direction: column; }
-#job-page .jp-merge .stack .win { position: absolute; width: 76%; height: 66%; left: calc(var(--i) * 12%); top: calc(var(--i) * 17%); transform: rotate(calc(-3deg + var(--i) * 3deg)); }
-#job-page .jp-merge .bar { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-bottom: 1px solid #ececef; }
-#job-page .jp-merge .bar i { width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8; }
-#job-page .jp-merge .bar b { margin-left: 6px; font: var(--label); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #3f3f46; }
-#job-page .jp-merge .sf .bar { background: #f4f4f5; }
-#job-page .jp-merge .sm .bar { background: #fbefc8; }
-#job-page .jp-merge .q .bar { background: #e3edfd; }
-#job-page .jp-merge .ph { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font: 400 11px/15px "IBM Plex Sans", sans-serif; color: #6b6b76; background: repeating-linear-gradient(135deg, #fafafc 0 8px, #f4f4f7 8px 16px); }
+/* frosted-glass browser frame: translucent fill and border, blur of what sits behind */
+#job-page .jp-merge .win { background: linear-gradient(135deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .2)); border: 0; border-radius: 12px; padding: 0 7px 7px; overflow: hidden; -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8); box-shadow: 0 0 0 1px rgba(24, 24, 27, .06), inset 0 0 0 1px rgba(255, 255, 255, .6); display: flex; flex-direction: column; }
+#job-page .jp-merge .stack .win { position: absolute; width: 76%; height: 60%; left: calc(var(--i) * 12%); top: calc(var(--i) * 20%); transform: rotate(calc(-3deg + var(--i) * 3deg)); }
+#job-page .jp-merge .bar { padding: 7px 0 0; }
+/* example: the new page's screenshot has its own hairline, so its white header doesn't melt into the rim */
+#job-page .jp-merge .new img { box-shadow: 0 0 0 1px rgba(24, 24, 27, .1); }
+#job-page .jp-merge .ph { flex: 1; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font: 400 11px/15px "IBM Plex Sans", sans-serif; color: #6b6b76; background: repeating-linear-gradient(135deg, #fafafc 0 8px, #f4f4f7 8px 16px); }
+/* Old-product screenshots: cropped to the app and scaled so the UI reads at the same zoom in each window */
+#job-page .jp-merge .shot { flex: 1; position: relative; overflow: hidden; background: #fff; border-radius: 6px; }
+#job-page .jp-merge .shot img { position: absolute; top: 0; left: 0; max-width: none; height: auto; }
+#job-page .jp-merge .sm .shot img { width: 125%; }
+#job-page .jp-merge .q .shot img { width: 107.3%; transform: translate(-3.26%, -4.04%); }
+#job-page .jp-merge .sf .shot img { width: 112%; transform: translateX(-10%); }
 #job-page .jp-merge .arrow { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-#job-page .jp-merge .arrow svg { width: 56px; height: 16px; }
-#job-page .jp-merge .new { border-color: #e4e4e7; box-shadow: 0 14px 36px rgba(0, 0, 0, .10); }
-#job-page .jp-merge .new .bar { background: #ffe8f5; }
-#job-page .jp-merge .new .bar b { color: #b0006f; }
-#job-page .jp-merge .new img { display: block; width: 100%; height: auto; }
+#job-page .jp-merge .arrow svg { width: 64px; height: 40px; }
+
+/* trim the half-cut records strip at the bottom of the screenshot */
+#job-page .jp-merge .new img { display: block; width: 100%; height: auto; aspect-ratio: 1800 / 980; object-fit: cover; object-position: top; border-radius: 6px; }
 @media (max-width: 720px) {
   #job-page .jp-merge { grid-template-columns: 1fr; padding: 24px 16px; }
   #job-page .jp-merge .arrow svg { transform: rotate(90deg); }
@@ -2128,3 +2118,52 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 #job-page .ia-row { border-top: 1px solid #e4e4e7; border-left: 1px solid #e4e4e7; }
 #job-page .ia-row[style*="grid-row:5"] { border-bottom: 1px solid #e4e4e7; }
 #job-page .ia-h.key { justify-content: center; }
+/* single frame: no outer panel; the grid's own sheet fills the width on the same light grey as the other figures */
+#job-page .ia-wrap { padding: 0; background: none; border: 0; border-radius: 8px; }
+#job-page .ia { background: radial-gradient(60% 70% at 22% 30%, rgba(255, 0, 140, .08), transparent 70%), radial-gradient(50% 60% at 80% 75%, rgba(60, 120, 255, .08), transparent 70%), #fff; border-radius: 8px; box-shadow: none; padding: 28px; }
+@media (max-width: 720px) { #job-page .ia { padding: 16px; } }
+#job-page .ia-row { background: #fff; }
+#job-page .ia-row:nth-of-type(even) { background: #fafafa; }
+/* Case study titles: the top of the letters sits on the line under the logo (was: title centred on it) */
+@media (min-width: 901px) {
+  :is(#spark-ui, .article.cs) h1 { margin-top: 11px; }
+  body[data-tv="b"] :is(#spark-ui, .article.cs) h1.tv:has(.tv-name) { margin-top: 9.6px; }   /* title style B (default) */
+}
+/* Styled tooltip for the eye toggle: rounded, shown on hover and keyboard focus */
+@media (min-width: 901px) {
+  body.reading .all-work { overflow: visible; }
+  .all-work::after {
+    content: attr(data-tip); position: absolute; top: calc(100% + 8px); right: 0; z-index: 5;
+    padding: 6px 10px; border-radius: 6px; background: var(--ink); color: #fff; white-space: nowrap;
+    font: 400 12px/16px "IBM Plex Sans", system-ui, sans-serif; letter-spacing: 0; text-transform: none;
+    opacity: 0; transform: translateY(-2px); pointer-events: none; transition: opacity .15s var(--ease), transform .15s var(--ease);
+  }
+  .all-work:hover::after, .all-work:focus-visible::after { opacity: 1; transform: none; transition-delay: .25s; }
+}
+/* Home illustration in the LinkedIn banner style: dashed isometric cubes on grid paper */
+.hero .cubes { inset: 0; }
+.hero:has(.cubes) { left: auto; top: auto; right: 0; bottom: 0; }   /* anchored to the bottom-right corner of the window */
+/* Sidebar case study links in ink instead of pink; pink only on hover */
+.sections a.item:not(.wip) { color: var(--ink); }
+.sections a.item:not(.wip):not([aria-current]):hover { color: var(--pink); }
+/* "Show all" / "Show current": a text pill on the open case study's title row, pinned right; no icon, no tooltip */
+@media (min-width: 901px) {
+  .sections li:has(> .all-work) { position: relative; }
+  .sections li > .all-work { position: absolute; top: 3px; right: 0; }
+  .sections li:has(> .all-work) > a.item { padding-right: 120px; }
+  .all-work::after { display: none; }
+}
+
+/* Sidebar bullets are folders: open for the case study you're reading, closed for the others.
+   Same 11.5px slot and centre as the old triangle, so text and the hover square stay put. */
+.sections .item::before {
+  width: 15px; height: 15px; margin: 0 -1.75px; transform: none;
+  background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E") center / 15px 15px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E") center / 15px 15px no-repeat;
+  color: var(--black);
+}
+.sections a.item[aria-current="page"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1'/%3E%3Cpath d='M3 17l2.5-6.2A1.5 1.5 0 0 1 6.9 10H21l-2.6 7.6a2 2 0 0 1-1.9 1.4H5a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17V7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1'/%3E%3Cpath d='M3 17l2.5-6.2A1.5 1.5 0 0 1 6.9 10H21l-2.6 7.6a2 2 0 0 1-1.9 1.4H5a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E"); }
+/* Lighter folder bullets */
+.sections .item::before { color: #a6a6a6; }
+/* Bullets as books: open for the case study you're reading, closed for the others */
+.sections .item::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12'/%3E%3C/svg%3E"); }
+.sections a.item[aria-current="page"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E"); }

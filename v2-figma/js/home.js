@@ -168,6 +168,7 @@
     var folded = body.classList.contains('reading') && !body.classList.contains('menu-open') &&
       window.matchMedia('(min-width: 901px)').matches;
     allWork.setAttribute('aria-expanded', String(body.classList.contains('menu-open')));
+    allWork.querySelector('.lbl').textContent = body.classList.contains('menu-open') ? 'Show current' : 'Show all';
     // The button sits on the open case study's title row, to the right of the title.
     var current = document.querySelector('.sections a.item[aria-current="page"]');
     if (current) current.parentNode.insertBefore(allWork, current.nextSibling);
@@ -183,7 +184,7 @@
       n.inert = !(folded && n.parentNode.querySelector(':scope > a.item[aria-current]'));
     });
   }
-  allWork.addEventListener('click', function () {
+  allWork.addEventListener('click', function (e) {
     body.classList.toggle('menu-open');
     applyFocus();
   });
