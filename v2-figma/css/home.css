@@ -2081,3 +2081,50 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
 #job-page .ia-bg { margin-bottom: 0; }
 #job-page .ia-wrap { padding-bottom: 30px; }
 #job-page .ia-h { justify-content: flex-start; }
+/* horizontal (functional group) lanes lead, vertical (area) lanes recede */
+#job-page .ia-bg.lane { background: #fff5fa; box-shadow: inset 0 0 0 1px #ffe0f0; }
+#job-page .ia-row { background: rgba(24, 24, 27, .065); border-top: 1px solid rgba(24, 24, 27, .12); }
+#job-page .ia-row:nth-of-type(even) { background: rgba(24, 24, 27, .1); }
+#job-page .ia-c.key b { font-weight: 600; }
+/* grid pass: lanes touch, hairlines mark every column and row */
+#job-page .ia { column-gap: 0; grid-template-columns: 1.1fr repeat(5, minmax(0, 1fr)); }
+#job-page .ia-bg.lane { border-radius: 0; box-shadow: inset 1px 0 0 rgba(255, 41, 169, .18); }
+#job-page .ia-bg.lane[style*="grid-column:2"] { border-top-left-radius: 8px; }
+#job-page .ia-bg.lane[style*="grid-column:6"] { border-top-right-radius: 8px; box-shadow: inset 1px 0 0 rgba(255, 41, 169, .18), inset -1px 0 0 rgba(255, 41, 169, .18); }
+#job-page .ia-c { padding: 10px 10px; }
+#job-page .ia .chip.g { border-radius: 4px; }
+/* site greys (as in the AI knowledge workflow): solid bands under a light pink tint */
+#job-page .ia-row { position: relative; z-index: 0; background: #f4f4f5; border-top: 1px solid #e4e4e7; }
+#job-page .ia-row:nth-of-type(even) { background: #ececee; }
+#job-page .ia-bg.lane { position: relative; z-index: 1; background: rgba(255, 41, 169, .07); }
+#job-page .ia-h, #job-page .ia-c { z-index: 2; }
+/* breathing room: the grid sits inset in its panel */
+#job-page .ia-wrap { padding: 28px; }
+#job-page .ia-row { margin: 0; }
+#job-page .ia-row[style*="grid-row:2"] { border-top-left-radius: 6px; }
+#job-page .ia-row[style*="grid-row:5"] { border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; margin-bottom: -10px; }
+@media (max-width: 720px) { #job-page .ia-wrap { padding: 16px; } }
+/* framed like the configuration screenshot: a thin neutral border, the diagram as a white sheet inset a little */
+#job-page .ia-wrap { padding: 12px; background: #ececee; border: 1px solid #e4e4e7; border-radius: 8px; }
+#job-page .ia { background: #fff; border-radius: 6px; padding: 14px 14px 22px; box-shadow: 0 1px 3px rgba(24, 24, 27, .08); }
+@media (max-width: 720px) { #job-page .ia-wrap { padding: 8px; } }
+/* corner and border system for the IA diagram:
+   frame 8px (same as screenshot frames) > sheet 4px (inset 12px) > lanes and bands 4px on outer corners only > cards 4px */
+#job-page .ia-wrap { border-radius: 8px; border: 1px solid #e4e4e7; }
+#job-page .ia { border-radius: 4px; box-shadow: 0 0 0 1px #e4e4e7; }
+#job-page .ia-bg.lane { border-radius: 0; box-shadow: inset 1px 0 0 rgba(255, 41, 169, .16); }
+#job-page .ia-bg.lane[style*="grid-column:2"] { border-top-left-radius: 4px; }
+#job-page .ia-bg.lane[style*="grid-column:6"] { border-top-right-radius: 4px; box-shadow: inset 1px 0 0 rgba(255, 41, 169, .16), inset -1px 0 0 rgba(255, 41, 169, .16); }
+#job-page .ia-row { border-radius: 0; border-top: 1px solid #e4e4e7; }
+#job-page .ia-row[style*="grid-row:2"] { border-top-left-radius: 4px; }
+#job-page .ia-row[style*="grid-row:5"] { border-bottom: 0; border-radius: 0 0 4px 4px; }
+#job-page .ia .chip.g { border-radius: 4px; box-shadow: none; }
+#job-page .ia-row[style*="grid-row:5"] { margin-bottom: 0; }
+#job-page .ia-bg.lane[style*="grid-column:6"] { border-bottom-right-radius: 4px; }
+#job-page .ia { padding-bottom: 14px; }
+/* one line system: every grid line is the same 1px #e4e4e7, and the grid has a complete outer edge */
+#job-page .ia-bg.lane { box-shadow: inset 1px 0 0 #e4e4e7, inset 0 1px 0 #e4e4e7; }
+#job-page .ia-bg.lane[style*="grid-column:6"] { box-shadow: inset 1px 0 0 #e4e4e7, inset -1px 0 0 #e4e4e7, inset 0 1px 0 #e4e4e7; }
+#job-page .ia-row { border-top: 1px solid #e4e4e7; border-left: 1px solid #e4e4e7; }
+#job-page .ia-row[style*="grid-row:5"] { border-bottom: 1px solid #e4e4e7; }
+#job-page .ia-h.key { justify-content: center; }
