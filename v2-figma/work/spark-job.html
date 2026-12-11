@@ -5266,6 +5266,16 @@ Please change the parent <Route path="${C}"> to <Route path="${C==="/"?"*":`${C}
   padding-block: var(--space-x2);
   padding-inline: var(--space-x2);
 }
+/* ICON TABS ELSEWHERE (the Line downtime panel's Log and Categorize) take the same padding, so
+   the glyph sits clear of the tab's top edge exactly as it does on a card's action tabs. Text-only
+   tab strips (the records) keep Kendo's own. */
+.jr2-tabs .k-tabstrip-items .k-tabstrip-item:has(.k-svg-icon) {
+  padding-block: 0;
+}
+.jr2-tabs .k-tabstrip-items .k-tabstrip-item .k-link:has(.k-svg-icon) {
+  padding-block: var(--space-x2);
+  padding-inline: var(--space-x2);
+}
 .jr2-move-tabs .k-tabstrip-items .k-tabstrip-item {
   padding-block: 0;
   /* SO A TAB CAN SHRINK, and the selector is the point: these are li.k-tabstrip-item, not the
