@@ -44,7 +44,7 @@
           <li><span class="item soon">Platform vision <em class="soon-tag">Coming soon</em></span></li>
         </ul></section>
         <section class="section"><h2>Product design</h2><ul>
-          <li><span class="item soon">Unified job page <em class="soon-tag">Coming soon</em></span></li>
+          <li><a class="item" href="#job-page"><span>Unified job page</span> <em class="year-tag">2026</em></a></li>
         </ul></section>
       </nav>
       <div class="contact">
@@ -461,6 +461,97 @@
   </article>
 
   <!-- Page 2 -->
+  <article class="article scroll draft cs" id="job-page">
+    <div class="article-inner">
+      <h1 class="tv"><span class="tv-name">Unified job page</span><span class="tv-sep">: </span><span class="tv-rest">A platform strategy brought to life through <em>user experience</em></span></h1>
+      <p><strong>The promise was a unified platform. The reality was three separate product experiences.</strong></p>
+      <p>I led the design of a new job page that brought production information and workflows from across the products into one place, helping turn a disjointed set of capabilities into a more coherent experience for users on the factory floor.</p>
+      <figure class="cs-art jp-art"><img src="img/art-job-page.svg" alt=""></figure>
+      <dl class="facts"><div class="span2"><dt>Outcome</dt><dd>Centrepiece of Nulogy’s presence at Pack Expo 2026</dd></div><div><dt>Role</dt><dd>Design lead: research, concepts, UI design, prototyping</dd></div><div><dt>Team</dt><dd>The platform product development team: a product manager, engineers and me as the lead designer, with a second designer on the concepts</dd></div><div><dt>Timeline</dt><dd>September 2026–present</dd></div><div><dt>Status</dt><dd>In progress</dd></div><div><dt>Built with</dt><dd>Design Sandbox, Spark UI</dd></div><div class="sb-link"><dt>Links</dt><dd><a href="work/spark-job.html" target="_blank" rel="noopener">Job page prototype <span aria-hidden="true">↗</span></a></dd></div></dl>
+
+      <h2 data-label="Challenge">Three products, one fragmented experience</h2>
+      <p>Nulogy’s growth through acquisitions had brought three products into its portfolio. Each addressed a different part of production, but they remained separate experiences. The ambition was to bring their capabilities together into a more complete offering, but customers still had to navigate the gaps between them.</p>
+      <div class="p"><ol class="steps flat">
+        <li><strong>For the business</strong> Nulogy was taking a broader solution to market, but the products didn’t yet deliver the connected experience that proposition implied. Bringing the products together was an important part of making the platform strategy real.</li>
+        <li><strong>For users</strong> Each product covered a different part of production. Shop Floor focused on materials and production, Smart Factory tracked automated lines, and Audit Comply focused on quality. Customers using only one product saw only part of the picture. Those using multiple products had to piece it together across browser tabs, native apps and different devices, from phones and tablets to laptops, desktops and TVs.</li>
+        <li><strong>For the product</strong> Bringing these experiences together wasn’t simply a matter of putting three interfaces on one page. The products had separate data models, and customer-specific integrations connected Shop Floor and Smart Factory. The new job page also had to work within all three existing products while supporting the direction of the unified platform.</li>
+      </ol></div>
+      <figure class="diagram-fig"><div class="jp jp-merge" role="img" aria-label="Three overlapping screens of the old job pages, Shop Floor, Smart Factory and Audit Comply, flowing into one screen of the new unified job page.">
+<div class="stack"><div class="win sf" style="--i:0"><div class="bar"><i></i><i></i><i></i><b>Shop Floor</b></div><div class="ph">[SCREENSHOT: Shop Floor job page]</div></div><div class="win sm" style="--i:1"><div class="bar"><i></i><i></i><i></i><b>Smart Factory</b></div><div class="ph">[SCREENSHOT: Smart Factory job page]</div></div><div class="win q" style="--i:2"><div class="bar"><i></i><i></i><i></i><b>Audit Comply</b></div><div class="ph">[SCREENSHOT: Audit Comply job page]</div></div></div>
+<div class="arrow" aria-hidden="true"><svg viewBox="0 0 60 16"><path d="M2 8h52m-8-6 8 6-8 6" fill="none" stroke="#ff29a9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="win new"><div class="bar"><i></i><i></i><i></i></div><img src="img/job-page/page-desktop.jpg" alt="" loading="lazy"></div>
+</div><figcaption class="caption"><span>Three job pages brought together into one.</span></figcaption></figure>
+      <p>The job page was a natural place to start. It was central to the daily work of line leads and floor staff, helping them understand production, track materials and respond to quality issues. Bringing these capabilities together there could make the value of the broader platform tangible in the work people did every day.</p>
+
+      <h2 data-label="Discovery">Understanding how jobs get done</h2>
+      <p>We wanted to understand how people managed production work throughout a shift: what information they relied on, which tasks they needed to complete, where they encountered friction and how their working environments shaped the way they used the products.</p>
+      <p>To build that understanding, we combined several sources of evidence. Shop Floor had years of accumulated research and customer feedback, which gave us a strong starting point. We supplemented that with input from Product, Customer Success and Professional Services, conversations with six customers across Shop Floor and Smart Factory, and usage analytics.</p>
+      <h3 class="sub">No two floors alike</h3>
+      <p>Our research showed that people with similar roles didn’t necessarily have the same responsibilities. What their jobs involved varied between organizations, reflecting differences in how each factory organized its work.</p>
+      <p>This challenged our assumption that we could design one predefined view for everyone within a given role. Instead, we needed an experience flexible enough to accommodate different ways of working, without losing the consistency of a shared page.</p>
+
+      <h2 data-label="Exploration">Exploring interaction models</h2>
+      <p>We explored how much information and how many actions should be visible on the page at any given time. The challenge was to give people quick access to what they needed without overwhelming them with competing information and choices.</p>
+      <div class="p">
+        <p>We explored two interaction models and put both in front of customers to gather feedback.</p>
+        <ol class="steps flat">
+          <li><strong>On-demand</strong> The page focused on information people needed to understand the job’s status. Users opened the relevant workflow when they needed to take action, with one workflow open at a time. This kept the page focused and reduced competing information.</li>
+          <li><strong>Fixed</strong> Entry points to all workflows remained visible on the page, in consistent positions. This made actions easier to find and the experience more predictable, but meant showing more information and actions at once.</li>
+        </ol>
+      </div>
+      <figure class="diagram-fig"><div class="jp-two">
+<div class="jp-col"><span class="jp-lbl pk">On-demand</span><div class="cs-ph">[SCREENSHOT: On-demand concept]</div></div>
+<div class="jp-col"><span class="jp-lbl pk">Fixed</span><div class="cs-ph">[SCREENSHOT: Fixed concept]</div></div>
+</div></figure>
+      <h3 class="sub">Evaluation</h3>
+      <p>We evaluated both approaches against three criteria: how well people could notice changes in the system, make decisions and complete tasks.</p>
+      <p>We shared the concepts with customers to hear their perspectives on the two approaches. Opinions differed, and the feedback didn’t clearly favour either direction. With no time or budget for quantitative research, we couldn’t establish a clear preference across customers.</p>
+      <p>The product manager had a stronger preference for the Fixed approach, so we decided to move forward with it. We treated this as a decision to validate further, rather than a final answer, and planned to revisit it once the page was live and we had usage data.</p>
+
+      <h2 data-label="Solution">Final direction</h2>
+      <h3 class="sub">Defining the interaction model</h3>
+      <p>We moved forward with the Fixed approach as the foundation, but refined it by incorporating elements of On-demand. The page retained a consistent structure, while secondary actions were accessed when needed rather than always displayed.</p>
+      <figure class="diagram-fig"><div class="jp-shot"><img src="img/job-page/page-desktop.jpg" alt="The unified job page prototype: job information and a running status at the top, a row of five metric cards, minimized action cards for labour, line downtime and quality, full-view cards for materials and production, and records tabs below." loading="lazy"></div><figcaption class="caption"><span>The unified job page prototype.</span><span><a href="work/spark-job.html" target="_blank" rel="noopener">Open the prototype <span aria-hidden="true">↗</span></a></span></figcaption></figure>
+      <h3 class="sub">Organizing the page</h3>
+      <p>We organized the page around five production areas: Materials, Labour, Downtime, Production and Quality. Each represented a distinct part of managing a job, bringing related information and workflows into a consistent structure.</p>
+      <p>Within each area, content was organized into four functional groups: Job information, Metrics, Actions and Records. This gave users a consistent way to find the information they needed, understand how production was progressing, take action and review what had happened.</p>
+      <figure class="diagram-fig"><div class="jp" role="img" aria-label="The job page structure as a grid: four functional areas (information, metrics, actions and records) as rows, and five production areas (materials, labour, downtime, production and quality) as columns. Every production area has its own information, metrics, actions and records."><div class="jp-mx-wrap"><div class="jp-mx"><div></div><div class="h jp-lbl">Materials</div><div class="h jp-lbl">Labour</div><div class="h jp-lbl">Downtime</div><div class="h jp-lbl">Production</div><div class="h jp-lbl">Quality</div><div class="r"><span>Information<small>Status and key details</small></span></div><div class="c"><span class="tile"><div class="jp-gl"><i></i><i></i><i></i></div></span></div><div class="c"><span class="tile"><div class="jp-gl"><i></i><i></i><i></i></div></span></div><div class="c"><span class="tile"><div class="jp-gl"><i></i><i></i><i></i></div></span></div><div class="c"><span class="tile"><div class="jp-gl"><i></i><i></i><i></i></div></span></div><div class="c"><span class="tile"><div class="jp-gl"><i></i><i></i><i></i></div></span></div><div class="r"><span>Metrics<small>Performance at a glance</small></span></div><div class="c"><span class="tile"><svg class="jp-mg" viewBox="0 0 44 22" aria-hidden="true"><g fill="#ff29a9"><rect x="7.5" y="14" width="5" height="6" rx="1" opacity="0.5"/><rect x="15.5" y="10" width="5" height="10" rx="1" opacity="0.5"/><rect x="23.5" y="6" width="5" height="14" rx="1" opacity="0.5"/><rect x="31.5" y="2" width="5" height="18" rx="1" opacity="0.85"/></g></svg></span></div><div class="c"><span class="tile"><svg class="jp-mg" viewBox="0 0 44 22" aria-hidden="true"><g fill="#ff29a9"><rect x="7.5" y="6" width="5" height="14" rx="1" opacity="0.5"/><rect x="15.5" y="12" width="5" height="8" rx="1" opacity="0.5"/><rect x="23.5" y="4" width="5" height="16" rx="1" opacity="0.85"/><rect x="31.5" y="9" width="5" height="11" rx="1" opacity="0.5"/></g></svg></span></div><div class="c"><span class="tile"><svg class="jp-mg" viewBox="0 0 44 22" aria-hidden="true"><g fill="#ff29a9"><rect x="3.5" y="16" width="5" height="4" rx="1" opacity="0.5"/><rect x="11.5" y="14" width="5" height="6" rx="1" opacity="0.5"/><rect x="19.5" y="2" width="5" height="18" rx="1" opacity="0.85"/><rect x="27.5" y="8" width="5" height="12" rx="1" opacity="0.5"/><rect x="35.5" y="15" width="5" height="5" rx="1" opacity="0.5"/></g></svg></span></div><div class="c"><span class="tile"><svg class="jp-mg" viewBox="0 0 44 22" aria-hidden="true"><g fill="#ff29a9"><rect x="3.5" y="11" width="5" height="9" rx="1" opacity="0.5"/><rect x="11.5" y="8" width="5" height="12" rx="1" opacity="0.5"/><rect x="19.5" y="10" width="5" height="10" rx="1" opacity="0.5"/><rect x="27.5" y="5" width="5" height="15" rx="1" opacity="0.5"/><rect x="35.5" y="2" width="5" height="18" rx="1" opacity="0.85"/></g></svg></span></div><div class="c"><span class="tile"><svg class="jp-mg" viewBox="0 0 44 22" aria-hidden="true"><g fill="#ff29a9"><rect x="7.5" y="4" width="5" height="16" rx="1" opacity="0.85"/><rect x="15.5" y="8" width="5" height="12" rx="1" opacity="0.5"/><rect x="23.5" y="12" width="5" height="8" rx="1" opacity="0.5"/><rect x="31.5" y="10" width="5" height="10" rx="1" opacity="0.5"/></g></svg></span></div><div class="r"><span>Actions<small>Key tasks</small></span></div><div class="c"><span class="tile"><div class="jp-gl btns"><i></i><i></i><i></i></div></span></div><div class="c"><span class="tile"><div class="jp-gl btns"><i></i><i></i><i></i></div></span></div><div class="c"><span class="tile"><div class="jp-gl btns"><i></i><i></i><i></i></div></span></div><div class="c"><span class="tile"><div class="jp-gl btns"><i></i><i></i><i></i></div></span></div><div class="c"><span class="tile"><div class="jp-gl btns"><i></i><i></i><i></i></div></span></div><div class="r"><span>Records<small>History and remaining actions</small></span></div><div class="c end"><span class="tile"><div class="jp-gl tbl"><i></i><i></i><i></i></div></span></div><div class="c end"><span class="tile"><div class="jp-gl tbl"><i></i><i></i><i></i></div></span></div><div class="c end"><span class="tile"><div class="jp-gl tbl"><i></i><i></i><i></i></div></span></div><div class="c end"><span class="tile"><div class="jp-gl tbl"><i></i><i></i><i></i></div></span></div><div class="c end"><span class="tile"><div class="jp-gl tbl"><i></i><i></i><i></i></div></span></div></div></div></div><figcaption class="caption"><span>Information architecture of the job page.</span></figcaption></figure>
+      <h3 class="sub">Making the page configurable</h3>
+      <p>Our research showed that responsibilities and workflows varied across organizations, accounts and sites. Even users with the same role could have different responsibilities depending on how their organization operated. A fixed set of information and actions wouldn’t work equally well for every site.</p>
+      <p>We designed the page to be configurable at the site level. Administrators could choose which cards to include, configure the metrics, information and actions available, and arrange the content to reflect how their site operated.</p>
+      <figure class="diagram-fig"><div class="jp-shot"><img src="img/job-page/page-config.jpg" alt="The page configuration dialog showing the metrics section: five metric cards (completion, downtime rate, scrap rate, reject rate and performance) that can be reordered, removed or added to, a recommendation of 6 to 9 cards for the screen size, and a live preview of the page on the right." loading="lazy"></div><figcaption class="caption"><span>Configuring the page for a site.</span></figcaption></figure>
+      <p>The longer-term vision was to take this further with individual personalization, allowing users to tailor the page around their own responsibilities and workflows.</p>
+
+      <h2 data-label="Results">Impact across the platform</h2>
+      <h3 class="sub">A centrepiece at Pack Expo</h3>
+      <p>The unified job page was one of the centrepieces of Nulogy’s presence at Pack Expo. It was one of the two biggest draws of attention at the booth. Customers and stakeholders responded positively, with several surprised by how forward-thinking the work was.</p>
+      <h3 class="sub">Improving Spark UI through product work</h3>
+      <p>Designing the job page also put Spark UI to the test. The information-dense interface exposed limitations in the system’s original layouts, particularly the generous spacing. As a result, we adjusted spacing across the layouts to better support complex, information-rich interfaces.</p>
+      <h3 class="sub">Simplifying the device setup</h3>
+      <p>The new page was designed to reduce the number of devices, applications and browser tabs needed to manage production. A typical setup that previously required four screens and switching between applications could now be supported with a TV and just one additional device, without jumping between tabs.</p>
+
+      <h2 data-label="What’s next">Rolling out the unified experience</h2>
+      <div class="p">
+        <p>The job page was designed as a foundation for a more connected production experience. The next steps focused on developing it further, extending it across the product portfolio and adding new ways to help users stay informed.</p>
+        <ul class="steps flat">
+          <li><strong>Developing the page in stages</strong> Start with job information, then progressively introduce metrics, actions and records. Each stage would include more detailed design work and usability testing to validate the experience before moving forward.</li>
+          <li><strong>Extending the experience across all products</strong> The unified job page would gradually replace the separate job pages in Shop Floor, Smart Factory and Audit Comply. Until the underlying product areas are brought together, each product would continue to have its own version of the page. Engineering work to bring these areas together was already underway.</li>
+          <li><strong>Introducing a notification centre</strong> Start with a central place for users to see relevant updates and activity, with a longer-term vision of AI-driven recommendations and automation that could help users respond to issues and keep production moving.</li>
+        </ul>
+      </div>
+
+      <h2 data-label="Learning">What I would do differently</h2>
+      <div class="p">
+        <ul class="steps flat">
+          <li><strong>Invest more in discovery and testing</strong> Spend more time validating assumptions and exploring different approaches with users before committing to a direction. More thorough usability testing could have helped us make better-informed decisions earlier.</li>
+          <li><strong>Establish a more stable design-system foundation</strong> The project exposed limitations in Spark UI that made it harder to support a complex, information-dense experience. I would invest more in strengthening the design system before taking on a project of this scale.</li>
+        </ul>
+      </div>
+
+      <h2 class="related-title">Related case studies</h2>
+      <div class="related"><a class="rel" href="#spark-ui"><span class="tag">2026</span><b>Spark UI</b><p>The design system Nulogy’s unified platform is built on, structured for people and AI.</p><span class="go">Read the case study →</span></a><a class="rel" href="#design-sandbox"><span class="tag">2026</span><b>Design Sandbox</b><p>A prompt-to-prototype tool built on Spark UI.</p><span class="go">Read the case study →</span></a></div>
+    </div>
+  </article>
   <article class="article scroll" id="ux-maturity">
     <div class="article-inner">
       <h1>UX <em>maturity</em></h1>

@@ -1974,3 +1974,73 @@ body[data-tv="f"] .featured .home-intro .lead-p em { font-style: italic; color: 
     content: ""; position: absolute; left: -16px; top: 0; bottom: 0; width: 1px; background: #e4e4e7;
   }
 }
+
+/* ── Unified job page diagrams ─────────────────────────────── */
+#job-page .jp { background: #fafafa; border-radius: 10px; padding: 24px; }
+#job-page .jp-lbl { font: var(--label); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #555; }
+#job-page .jp-lbl.pk { color: #b0006f; }
+@media (max-width: 720px) {
+  #job-page .jp { padding: 16px; }
+}
+/* real prototype screenshots */
+#job-page .jp-shot { border: 1px solid #e4e4e7; border-radius: 8px; overflow: hidden; background: #fff; }
+#job-page .jp-shot img { display: block; width: 100%; height: auto; }
+#job-page .diagram-fig .caption { display: flex; justify-content: space-between; gap: 24px; }
+#job-page .diagram-fig .caption span:last-child:not(:first-child) { white-space: nowrap; }
+#job-page .jp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+#job-page .jp-col { display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 720px) { #job-page .jp-two { grid-template-columns: 1fr; } }
+/* job page structure grid: functional areas (rows) × production areas (columns) */
+#job-page .jp-mx-wrap { overflow-x: auto; }
+#job-page .jp-mx { display: grid; grid-template-columns: 130px repeat(5, minmax(76px, 1fr)); column-gap: 10px; row-gap: 0; min-width: 560px; }
+#job-page .jp-mx > div { display: flex; align-items: center; }
+#job-page .jp-mx .r { font: 500 14px/18px "IBM Plex Sans", sans-serif; color: #111; padding-right: 8px; min-height: 52px; }
+/* swim lanes: one vertical lane per production area */
+#job-page .jp-mx .h, #job-page .jp-mx .c { background: #fff; border-left: 1px solid #ececef; border-right: 1px solid #ececef; justify-content: center; }
+#job-page .jp-mx .h { border-top: 1px solid #ececef; border-radius: 8px 8px 0 0; padding: 14px 6px 10px; text-align: center; color: #b0006f; }
+#job-page .jp-mx .c { padding: 5px 8px; min-height: 52px; }
+#job-page .jp-mx .c.end { border-bottom: 1px solid #ececef; border-radius: 0 0 8px 8px; padding-bottom: 12px; min-height: 59px; }
+#job-page .jp-mx .tile { flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #ffe8f5; box-shadow: inset 0 0 0 1.5px #ff29a9; }
+#job-page .jp-gl { display: flex; flex-direction: column; gap: 4px; width: 60%; }
+#job-page .jp-gl i { display: block; height: 4px; border-radius: 2px; background: #ff29a9; opacity: .45; }
+#job-page .jp-gl i:nth-child(2) { width: 70%; }
+#job-page .jp-gl i:nth-child(3) { width: 45%; }
+#job-page .jp-gl.num { flex-direction: row; align-items: flex-end; gap: 3px; height: 22px; }
+#job-page .jp-gl.num i { width: 6px; height: 40%; opacity: .55; }
+#job-page .jp-gl.num i:nth-child(2) { height: 75%; }
+#job-page .jp-gl.num i:nth-child(3) { height: 100%; }
+#job-page .jp-gl.act { width: 62%; height: 18px; border: 1.5px solid #ff29a9; border-radius: 4px; flex-direction: row; align-items: center; padding: 0 5px; }
+#job-page .jp-gl.act i { height: 3px; width: 60%; }
+#job-page .jp-gl.act i + i { display: none; }
+#job-page .jp-gl.tbl i { height: 3px; opacity: .3; width: 100%; }
+#job-page .jp-gl.tbl i:first-child { opacity: .6; }
+#job-page .jp-mx { grid-template-columns: 160px repeat(5, minmax(76px, 1fr)); }
+#job-page .jp-mx .r small { display: block; margin-top: 2px; font: 400 12px/16px "IBM Plex Sans", sans-serif; color: #808080; }
+#job-page .jp-gl.btns { flex-direction: row; gap: 4px; width: 78%; }
+#job-page .jp-gl.btns i { flex: 1; height: 12px; width: auto; border-radius: 3px; background: #fff; border: 1.5px solid #ff29a9; opacity: 1; }
+#job-page .jp-mg { display: block; width: 46px; height: 23px; margin: 0 auto; }
+/* three old job pages → one (placeholder screens until real ones are in) */
+#job-page .jp-merge { display: grid; grid-template-columns: 1fr auto 1.15fr; align-items: center; gap: 20px; padding: 36px 28px; background: #f4f4f5; }
+#job-page .jp-merge .stack { position: relative; aspect-ratio: 4 / 3.2; }
+#job-page .jp-merge .win { background: #fff; border: 1px solid #e4e4e7; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, .08); display: flex; flex-direction: column; }
+#job-page .jp-merge .stack .win { position: absolute; width: 76%; height: 66%; left: calc(var(--i) * 12%); top: calc(var(--i) * 17%); transform: rotate(calc(-3deg + var(--i) * 3deg)); }
+#job-page .jp-merge .bar { display: flex; align-items: center; gap: 4px; padding: 6px 8px; border-bottom: 1px solid #ececef; }
+#job-page .jp-merge .bar i { width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8; }
+#job-page .jp-merge .bar b { margin-left: 6px; font: var(--label); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #3f3f46; }
+#job-page .jp-merge .sf .bar { background: #f4f4f5; }
+#job-page .jp-merge .sm .bar { background: #fbefc8; }
+#job-page .jp-merge .q .bar { background: #e3edfd; }
+#job-page .jp-merge .ph { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font: 400 11px/15px "IBM Plex Sans", sans-serif; color: #6b6b76; background: repeating-linear-gradient(135deg, #fafafc 0 8px, #f4f4f7 8px 16px); }
+#job-page .jp-merge .arrow { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#job-page .jp-merge .arrow svg { width: 56px; height: 16px; }
+#job-page .jp-merge .new { border-color: #e4e4e7; box-shadow: 0 14px 36px rgba(0, 0, 0, .10); }
+#job-page .jp-merge .new .bar { background: #ffe8f5; }
+#job-page .jp-merge .new .bar b { color: #b0006f; }
+#job-page .jp-merge .new img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) {
+  #job-page .jp-merge { grid-template-columns: 1fr; padding: 24px 16px; }
+  #job-page .jp-merge .arrow svg { transform: rotate(90deg); }
+}
+/* job page hero: flat drawing tilted back in real perspective */
+.cs-art.jp-art { position: relative; aspect-ratio: 900 / 440; background: #fff0f8; }
+.cs-art.jp-art img { position: absolute; width: 165%; left: -8%; top: -40%; transform-origin: 34% 38%; transform: perspective(1800px) rotateX(42deg) rotateZ(-20deg); }
